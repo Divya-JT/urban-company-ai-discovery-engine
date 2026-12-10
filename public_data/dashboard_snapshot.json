@@ -1,0 +1,3383 @@
+{
+ "snapshot_version": 1,
+ "source": {
+  "rule_version": "1.2.0",
+  "rules_sha256": "6084a005432a3bec4f54f742361d8880880cbe0870ff2184bfa7d0b440b8227a",
+  "run_updated_at_utc": "2026-12-02T12:48:30+00:00",
+  "discovery_inputs_fingerprint": "2e11d86365f2730de59d74b9c5317fa7d456e1dc333c8931cb6688efadf020ba",
+  "built_by": "python -m dashboard.public_snapshot"
+ },
+ "window": [
+  "2026-08-01",
+  "2026-11-28"
+ ],
+ "header": {
+  "eligible": 8494,
+  "processed": 8494,
+  "rule_status_label": "Processing complete",
+  "validation_label": "Not validated",
+  "with_service_pain_point": 3441,
+  "human_review_queue": 79
+ },
+ "counts": {
+  "prepared_record_count": 11247,
+  "eligible_record_count": 8494,
+  "successfully_processed_count": 8494,
+  "classified_count": 3031,
+  "ambiguous_count": 330,
+  "unmatched_count": 5133,
+  "failed_count": 0,
+  "multi_category_count": 1193,
+  "human_review_queue_count": 79
+ },
+ "external_api_calls": 0,
+ "overview": {
+  "in_scope": 8494,
+  "status": {
+   "classified": 3031,
+   "ambiguous": 330,
+   "unmatched": 5133,
+   "failed": 0
+  },
+  "category_table": {
+   "columns": [
+    "Category",
+    "Type",
+    "Rule-based assignments",
+    "Share of classified records",
+    "Claude-reviewed (separate; not human-validated)"
+   ],
+   "rows": [
+    [
+     "Customer Support & Issue Resolution",
+     "Service pain point",
+     1057,
+     "34.9%",
+     86
+    ],
+    [
+     "App Usability & Service Discovery",
+     "Service pain point",
+     228,
+     "7.5%",
+     85
+    ],
+    [
+     "Booking, Scheduling & Arrival Reliability",
+     "Service pain point",
+     1060,
+     "35.0%",
+     104
+    ],
+    [
+     "Service Quality & Incomplete Outcomes",
+     "Service pain point",
+     512,
+     "16.9%",
+     65
+    ],
+    [
+     "Pricing & Unexpected Charges",
+     "Service pain point",
+     838,
+     "27.6%",
+     121
+    ],
+    [
+     "Professional Conduct & Trust",
+     "Service pain point",
+     783,
+     "25.8%",
+     29
+    ],
+    [
+     "Own-brand Device Reliability",
+     "Service pain point",
+     54,
+     "1.8%",
+     19
+    ],
+    [
+     "Packages, Memberships & Minimum Orders",
+     "Service pain point",
+     46,
+     "1.5%",
+     25
+    ],
+    [
+     "Company Policy & Worker Treatment (not a service pain point)",
+     "Company policy (not a service pain point)",
+     49,
+     "1.6%",
+     21
+    ]
+   ]
+  },
+  "service_chart": {
+   "columns": [
+    "Category",
+    "Rule-based assignments"
+   ],
+   "rows": [
+    [
+     "Customer Support & Issue Resolution",
+     1057
+    ],
+    [
+     "App Usability & Service Discovery",
+     228
+    ],
+    [
+     "Booking, Scheduling & Arrival Reliability",
+     1060
+    ],
+    [
+     "Service Quality & Incomplete Outcomes",
+     512
+    ],
+    [
+     "Pricing & Unexpected Charges",
+     838
+    ],
+    [
+     "Professional Conduct & Trust",
+     783
+    ],
+    [
+     "Own-brand Device Reliability",
+     54
+    ],
+    [
+     "Packages, Memberships & Minimum Orders",
+     46
+    ]
+   ]
+  },
+  "assignment_total": 4627,
+  "multi_category_records": 1193,
+  "dispositions": {
+   "pain_point": 3441,
+   "company_policy_concern": 63,
+   "other": 4911,
+   "review_needed": 79
+  },
+  "disposition_table": {
+   "columns": [
+    "Disposition",
+    "Rule-based",
+    "Claude-reviewed",
+    "Human review queue",
+    "Records",
+    "What it means"
+   ],
+   "rows": [
+    [
+     "Pain point",
+     2987,
+     454,
+     0,
+     3441,
+     "At least one service pain point, each traced to a rule and its exact wording, or to a Claude-reviewed excerpt."
+    ],
+    [
+     "Company policy concern",
+     44,
+     19,
+     0,
+     63,
+     "Only a company-policy or worker-treatment concern; kept out of the service pain-point totals."
+    ],
+    [
+     "General dissatisfaction",
+     297,
+     50,
+     0,
+     347,
+     "A short complaint that names no specific problem."
+    ],
+    [
+     "Feature request",
+     103,
+     35,
+     0,
+     138,
+     "Asks for a service, option or change."
+    ],
+    [
+     "Positive feedback",
+     4154,
+     151,
+     0,
+     4305,
+     "Praise or satisfaction."
+    ],
+    [
+     "Neutral feedback",
+     58,
+     9,
+     0,
+     67,
+     "'ok', 'average', 'fine'."
+    ],
+    [
+     "Off topic",
+     10,
+     10,
+     0,
+     20,
+     "Not about the customer's own experience (a partner's own account, a job, another kind of app)."
+    ],
+    [
+     "No text",
+     34,
+     0,
+     0,
+     34,
+     "No letters or digits."
+    ],
+    [
+     "Review needed",
+     0,
+     0,
+     79,
+     79,
+     "Human review queue: unclear text, text that contradicts its rating, or sensitive remarks. Not classified."
+    ]
+   ]
+  },
+  "count_reconciliation": {
+   "columns": [
+    "Count",
+    "From the output rows",
+    "Run summary",
+    "Match"
+   ],
+   "rows": [
+    [
+     "In-scope records (rows in the output)",
+     8494,
+     8494,
+     true
+    ],
+    [
+     "Processed",
+     8494,
+     8494,
+     true
+    ],
+    [
+     "Classified",
+     3031,
+     3031,
+     true
+    ],
+    [
+     "Ambiguous",
+     330,
+     330,
+     true
+    ],
+    [
+     "Unmatched",
+     5133,
+     5133,
+     true
+    ],
+    [
+     "Failed",
+     0,
+     0,
+     true
+    ],
+    [
+     "Classified + ambiguous + unmatched + failed",
+     8494,
+     8494,
+     true
+    ],
+    [
+     "Rule-based assignments: Customer Support & Issue Resolution",
+     1057,
+     1057,
+     true
+    ],
+    [
+     "Rule-based assignments: App Usability & Service Discovery",
+     228,
+     228,
+     true
+    ],
+    [
+     "Rule-based assignments: Booking, Scheduling & Arrival Reliability",
+     1060,
+     1060,
+     true
+    ],
+    [
+     "Rule-based assignments: Service Quality & Incomplete Outcomes",
+     512,
+     512,
+     true
+    ],
+    [
+     "Rule-based assignments: Pricing & Unexpected Charges",
+     838,
+     838,
+     true
+    ],
+    [
+     "Rule-based assignments: Professional Conduct & Trust",
+     783,
+     783,
+     true
+    ],
+    [
+     "Rule-based assignments: Own-brand Device Reliability",
+     54,
+     54,
+     true
+    ],
+    [
+     "Rule-based assignments: Packages, Memberships & Minimum Orders",
+     46,
+     46,
+     true
+    ],
+    [
+     "Rule-based assignments: Company Policy & Worker Treatment (not a service pain point)",
+     49,
+     49,
+     true
+    ],
+    [
+     "All rule-based assignments",
+     4627,
+     4627,
+     true
+    ],
+    [
+     "Classified records with two or more categories",
+     1193,
+     1193,
+     true
+    ],
+    [
+     "Records with a rule-based category that are not classified",
+     0,
+     0,
+     true
+    ]
+   ]
+  },
+  "pipeline_status": {
+   "columns": [
+    "Stage",
+    "Status",
+    "Evidence",
+    "Source"
+   ],
+   "rows": [
+    [
+     "1. Prepare and mask the evidence",
+     "Complete",
+     "11,247 prepared records (canonical corpus and supplements)",
+     "data/processed/"
+    ],
+    [
+     "2. Privacy check and scope",
+     "Complete",
+     "8,494 eligible · 2,449 outside the window · 32 withheld · 66 held for privacy · 206 excluded",
+     "privacy manifests, config.yaml"
+    ],
+    [
+     "3. Rule-based classification",
+     "Processing complete",
+     "8,494 of 8,494 processed · 3,031 with a rule-based label · 0 failed",
+     "classification_rule_based/"
+    ],
+    [
+     "3b. Claude-reviewed assignments",
+     "Applied (not human-validated)",
+     "728 records the rules left unresolved, each with verified excerpts · 79 left in the human review queue",
+     "classification_reviewed_assignments.csv"
+    ],
+    [
+     "4. Integrity audit",
+     "Passed",
+     "Recomputed from the files on every load",
+     "pipeline/audit_rule_outputs.py"
+    ],
+    [
+     "5. Accuracy of the rules",
+     "Not measured",
+     "No independent labelled sample exists; the golden set is a development check only",
+     "Quality & Evaluation page"
+    ],
+    [
+     "6. Opportunity areas",
+     "Hypotheses — not scored or ranked",
+     "Unvalidated evidence indicator only; validated scoring needs label accuracy and booking data",
+     "Opportunity Areas page"
+    ],
+    [
+     "API-based classification",
+     "Not run over the agreed scope; retired",
+     "Earlier partial attempts are history only",
+     "data/processed/full_corpus_classification*/"
+    ]
+   ]
+  },
+  "input_by_file": {
+   "columns": [
+    "How it was obtained",
+    "Source",
+    "Raw file",
+    "Processed",
+    "Service pain point",
+    "of which rule-based",
+    "Company policy",
+    "Other dispositions",
+    "Human review queue",
+    "Claude-reviewed records"
+   ],
+   "rows": [
+    [
+     "Supplied platform export (22 Nov 2026)",
+     "apple_store",
+     "data/raw/customer_feedback/apple_store/dataset_app-store-reviews-scraper_2026-11-22_17-54-49-703.csv",
+     985,
+     528,
+     468,
+     11,
+     440,
+     6,
+     88
+    ],
+    [
+     "Supplied page crawl (22 Nov 2026; collector not recorded)",
+     "mouthshut_page_extract",
+     "data/raw/customer_feedback/complaints/dataset_website-content-crawler_2026-11-22_18-35-23-112.csv",
+     7,
+     7,
+     7,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "Claude-collected recent feedback (28 Nov 2026)",
+     "consumercomplaints_in",
+     "data/raw/customer_feedback/complaints_consumercomplaints_in/consumercomplaints_urban_company_20261128.csv",
+     6,
+     5,
+     5,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     "Supplied platform export (22 Nov 2026)",
+     "google_play",
+     "data/raw/customer_feedback/google_play/dataset_google-play-reviews-scraper_2026-11-22_17-42-57-565.csv",
+     7492,
+     2897,
+     2503,
+     52,
+     4471,
+     72,
+     640
+    ],
+    [
+     "Supplied platform export (22 Nov 2026)",
+     "trustpilot",
+     "data/raw/customer_feedback/trustpilot/dataset_trustpilot-reviews-scraper_2026-11-22_18-06-42-414.csv",
+     4,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "prepared_to_eligible": {
+   "columns": [
+    "Input",
+    "Prepared",
+    "Eligible",
+    "Outside the date window",
+    "Withheld (golden set)",
+    "Held for privacy review",
+    "Excluded"
+   ],
+   "rows": [
+    [
+     "canonical",
+     11021,
+     8481,
+     2449,
+     32,
+     47,
+     12
+    ],
+    [
+     "supplement 20261128",
+     26,
+     6,
+     0,
+     0,
+     3,
+     17
+    ],
+    [
+     "supplement pages20261122",
+     200,
+     7,
+     0,
+     0,
+     16,
+     177
+    ],
+    [
+     "total",
+     11247,
+     8494,
+     2449,
+     32,
+     66,
+     206
+    ]
+   ]
+  },
+  "sources": {
+   "columns": [
+    "Source",
+    "Dataset",
+    "Processed reviews"
+   ],
+   "rows": [
+    [
+     "Google Play",
+     "Supplied platform export (22 Nov 2026)",
+     7492
+    ],
+    [
+     "Apple App Store",
+     "Supplied platform export (22 Nov 2026)",
+     985
+    ],
+    [
+     "MouthShut (from the supplied page crawl)",
+     "Supplied page crawl (22 Nov 2026; collector not recorded)",
+     7
+    ],
+    [
+     "ConsumerComplaints.in",
+     "Claude-collected recent feedback (28 Nov 2026)",
+     6
+    ],
+    [
+     "Trustpilot",
+     "Supplied platform export (22 Nov 2026)",
+     4
+    ]
+   ]
+  },
+  "ratings": {
+   "columns": [
+    "rating",
+    "count"
+   ],
+   "rows": [
+    [
+     "1",
+     3053
+    ],
+    [
+     "2",
+     302
+    ],
+    [
+     "3",
+     316
+    ],
+    [
+     "4",
+     538
+    ],
+    [
+     "5",
+     4272
+    ]
+   ]
+  }
+ },
+ "pain_points": {
+  "category_count": 9,
+  "service_category_count": 8,
+  "non_service_category_count": 1,
+  "rules_by_category": [
+   {
+    "key": "support",
+    "name": "Customer Support & Issue Resolution",
+    "classified": 1057,
+    "reviewed": 86,
+    "rules": [
+     [
+      "SUP-01",
+      "Support or a human can't be reached.",
+      402
+     ],
+     [
+      "SUP-02",
+      "Support is only a bot, or the bot doesn't help.",
+      240
+     ],
+     [
+      "SUP-03",
+      "Support is described as bad, rude or unhelpful.",
+      273
+     ],
+     [
+      "SUP-04",
+      "Support doesn't help, answer or understand.",
+      100
+     ],
+     [
+      "SUP-05",
+      "Refund refused, missing or delayed.",
+      154
+     ],
+     [
+      "SUP-06",
+      "An issue or complaint stays unresolved.",
+      141
+     ],
+     [
+      "SUP-07",
+      "No accountability, or responsibility refused.",
+      65
+     ],
+     [
+      "SUP-08",
+      "Nobody replies, calls back or answers.",
+      121
+     ],
+     [
+      "SUP-09",
+      "Warranty or guarantee not honoured.",
+      51
+     ],
+     [
+      "SUP-10",
+      "Repeated follow-up or chasing about an issue.",
+      32
+     ]
+    ]
+   },
+   {
+    "key": "app",
+    "name": "App Usability & Service Discovery",
+    "classified": 228,
+    "reviewed": 85,
+    "rules": [
+     [
+      "APP-01",
+      "The app crashes, hangs or has technical errors.",
+      57
+     ],
+     [
+      "APP-02",
+      "The app does not work, open, load or update.",
+      45
+     ],
+     [
+      "APP-03",
+      "Login, OTP, sign-up or account problems.",
+      11
+     ],
+     [
+      "APP-04",
+      "The service is not offered in the customer's area.",
+      43
+     ],
+     [
+      "APP-05",
+      "A service or option is hard to find, missing or unclear in the app.",
+      61
+     ],
+     [
+      "APP-06",
+      "Intrusive ads, notifications or promotional calls.",
+      2
+     ],
+     [
+      "APP-07",
+      "Payment option missing or forced (pay later, advance payment), card saved without consent, or account can't be deleted.",
+      24
+     ]
+    ]
+   },
+   {
+    "key": "booking",
+    "name": "Booking, Scheduling & Arrival Reliability",
+    "classified": 1060,
+    "reviewed": 104,
+    "rules": [
+     [
+      "BKG-01",
+      "The professional arrived or the service started late.",
+      118
+     ],
+     [
+      "BKG-02",
+      "Not on time or not at the booked time.",
+      108
+     ],
+     [
+      "BKG-03",
+      "The professional did not come.",
+      301
+     ],
+     [
+      "BKG-04",
+      "The booking was cancelled by the company or the professional.",
+      442
+     ],
+     [
+      "BKG-05",
+      "The booking was rescheduled, or had to be.",
+      159
+     ],
+     [
+      "BKG-06",
+      "No slot or professional available.",
+      191
+     ],
+     [
+      "BKG-07",
+      "The customer was kept waiting for the service.",
+      53
+     ],
+     [
+      "BKG-08",
+      "Cancelled or rescheduled without notice, reason or consent.",
+      63
+     ]
+    ]
+   },
+   {
+    "key": "quality",
+    "name": "Service Quality & Incomplete Outcomes",
+    "classified": 512,
+    "reviewed": 65,
+    "rules": [
+     [
+      "QLT-01",
+      "Property, appliance or person damaged.",
+      109
+     ],
+     [
+      "QLT-02",
+      "Work, cleaning, repair or quality described as bad.",
+      117
+     ],
+     [
+      "QLT-03",
+      "Work not done, not done properly or not completed.",
+      184
+     ],
+     [
+      "QLT-04",
+      "The fault persists, recurs or appears after the service.",
+      90
+     ],
+     [
+      "QLT-05",
+      "Professionals described as unskilled or untrained.",
+      44
+     ],
+     [
+      "QLT-06",
+      "Professionals not skilled, not trained or not good at the work.",
+      59
+     ],
+     [
+      "QLT-07",
+      "Missing equipment, materials or promised steps.",
+      16
+     ]
+    ]
+   },
+   {
+    "key": "pricing",
+    "name": "Pricing & Unexpected Charges",
+    "classified": 838,
+    "reviewed": 121,
+    "rules": [
+     [
+      "PRC-01",
+      "Extra, hidden or unexpected charges.",
+      195
+     ],
+     [
+      "PRC-02",
+      "Overcharged, overpriced or charged several times.",
+      99
+     ],
+     [
+      "PRC-03",
+      "Described as expensive, or prices as high or rising.",
+      394
+     ],
+     [
+      "PRC-04",
+      "Cancellation fees, or charged without service.",
+      166
+     ],
+     [
+      "PRC-05",
+      "Price unclear, changed or different from what was shown.",
+      47
+     ],
+     [
+      "PRC-06",
+      "Forced or unnecessary purchases and upselling.",
+      10
+     ],
+     [
+      "PRC-07",
+      "Looting or ripping off, together with money or prices.",
+      24
+     ],
+     [
+      "PRC-08",
+      "Charged although the service was not given.",
+      17
+     ]
+    ]
+   },
+   {
+    "key": "conduct",
+    "name": "Professional Conduct & Trust",
+    "classified": 783,
+    "reviewed": 29,
+    "rules": [
+     [
+      "CND-01",
+      "Rude, abusive, threatening or otherwise bad behaviour.",
+      113
+     ],
+     [
+      "CND-02",
+      "Described as unprofessional.",
+      188
+     ],
+     [
+      "CND-03",
+      "Described as not professional.",
+      19
+     ],
+     [
+      "CND-04",
+      "Fraud, scam, cheating or theft alleged.",
+      366
+     ],
+     [
+      "CND-05",
+      "Distrust or a safety concern.",
+      85
+     ],
+     [
+      "CND-06",
+      "Cash, off-app payment, tips or ratings demanded.",
+      25
+     ],
+     [
+      "CND-07",
+      "Lying, false promises or misleading statements.",
+      68
+     ],
+     [
+      "CND-08",
+      "Professional refused work, used the phone or demanded help instead of working.",
+      35
+     ]
+    ]
+   },
+   {
+    "key": "device",
+    "name": "Own-brand Device Reliability",
+    "classified": 54,
+    "reviewed": 19,
+    "rules": [
+     [
+      "DEV-01",
+      "An own-brand device (water purifier, smart lock, booster) does not work.",
+      10
+     ],
+     [
+      "DEV-02",
+      "An own-brand device is faulty, leaking, noisy, defective or replaced repeatedly.",
+      45
+     ]
+    ]
+   },
+   {
+    "key": "packages",
+    "name": "Packages, Memberships & Minimum Orders",
+    "classified": 46,
+    "reviewed": 25,
+    "rules": [
+     [
+      "PKG-01",
+      "A minimum order or bundle is forced (two bathrooms minimum, minimum order value, extra services required to check out).",
+      11
+     ],
+     [
+      "PKG-02",
+      "A prepaid pack, plan or membership expired, could not be used or cancelled, or was not worth it.",
+      35
+     ]
+    ]
+   },
+   {
+    "key": "policy",
+    "name": "Company Policy & Worker Treatment (not a service pain point)",
+    "classified": 49,
+    "reviewed": 21,
+    "rules": [
+     [
+      "POL-01",
+      "Objection to the company's alleged discrimination by religion or community, or a boycott over it.",
+      39
+     ],
+     [
+      "POL-02",
+      "The company is said to mistreat, underpay or pressure its professionals.",
+      10
+     ]
+    ]
+   }
+  ],
+  "keyword_export": {
+   "themes": [
+    [
+     "Customer Support & Issue Resolution",
+     2495
+    ],
+    [
+     "App Usability & Service Discovery",
+     2335
+    ],
+    [
+     "Booking, Scheduling & Arrival Reliability",
+     2088
+    ],
+    [
+     "Service Quality & Incomplete Outcomes",
+     1928
+    ],
+    [
+     "Pricing & Unexpected Charges",
+     1420
+    ],
+    [
+     "Professional Conduct & Trust",
+     472
+    ]
+   ],
+   "sum_of_theme_counts": 10738,
+   "unique_reviews": 5482,
+   "unique_reviews_by_source": {
+    "google_play": 4859,
+    "apple_store": 614,
+    "trustpilot": 9
+   },
+   "unique_reviews_in_classification_scope": 4272
+  }
+ },
+ "discovery": {
+  "scope": {
+   "input_records": 8494,
+   "records_used_for_answers": 8415,
+   "human_review_queue_set_aside": 79,
+   "failed_set_aside": 0,
+   "by_source": {
+    "google_play": 7492,
+    "apple_store": 985,
+    "mouthshut_page_extract": 7,
+    "consumercomplaints_in": 6,
+    "trustpilot": 4
+   },
+   "used_by_source": {
+    "google_play": 7420,
+    "apple_store": 979,
+    "mouthshut_page_extract": 7,
+    "consumercomplaints_in": 5,
+    "trustpilot": 4
+   },
+   "window": [
+    "2026-08-01",
+    "2026-11-28"
+   ],
+   "input_published_range": [
+    "2026-08-01",
+    "2026-11-21"
+   ],
+   "used_published_range": [
+    "2026-08-01",
+    "2026-11-21"
+   ],
+   "claude_collected": {
+    "collected_per_collection_logs": {
+     "ConsumerComplaints.in": 18,
+     "App Store product page": 8
+    },
+    "prepared": 26,
+    "prepared_by_source": {
+     "consumercomplaints_in": 18,
+     "apple_store_web": 8
+    },
+    "in_input": 6,
+    "in_input_by_source": {
+     "consumercomplaints_in": 6
+    },
+    "input_published_range": [
+     "2026-08-14",
+     "2026-11-03"
+    ],
+    "used_for_answers": 5,
+    "used_published_range": [
+     "2026-10-12",
+     "2026-11-03"
+    ],
+    "not_in_input": {
+     "apple_store_web: published outside the window": 8,
+     "consumercomplaints_in: held for privacy review, published inside the window": 2,
+     "consumercomplaints_in: held for privacy review, published outside the window": 1,
+     "consumercomplaints_in: published outside the window": 9
+    },
+    "not_in_input_total": 20,
+    "matched_by_at_least_one_finding": 5,
+    "cited_as_an_excerpt": 2,
+    "set_aside_by_reason": {
+     "review_needed": 1
+    }
+   },
+   "exclusions_before_input": {
+    "privacy_excluded": {
+     "excluded": 205,
+     "requires_manual_review": 66
+    },
+    "not_in_date_window": {
+     "outside_date_window": 2449
+    },
+    "withheld": {
+     "found_and_removed": 33,
+     "listed": 33
+    }
+   }
+  },
+  "answers": [
+   {
+    "number": 1,
+    "question": "What do customers expect once a booking is complete?",
+    "status": "answered",
+    "status_basis": "Reviewers describe what they expected to happen after the visit, mostly when it did not happen.",
+    "reviews_speaking_to_question": 615,
+    "reviews_used": 8415,
+    "synthesis": "615 of the reviews used speak to this question (89% of them rated 1-2 stars). Most often: refunds completed when a booking fails (257 reviews): money paid for a cancelled or failed booking should come back; reachable follow-up after the visit (185 reviews): after the visit they expect someone to answer, revisit or follow up; warranty or guarantee honoured (134 reviews): a promised warranty or guarantee should cover a repeat visit; the same trusted professional next time (65 reviews): a professional who did well should be available again.",
+    "findings": [
+     {
+      "key": "recurrence",
+      "title": "The problem stays fixed",
+      "meaning": "the fault or dirt returned soon after the visit, or the problem was never solved",
+      "records": 29,
+      "share_of_records_used": 0.0034,
+      "rating": {
+       "1-2 stars": 27,
+       "4-5 stars": 1,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 24,
+       "apple_store": 3,
+       "trustpilot": 1,
+       "consumercomplaints_in": 1
+      },
+      "signals": [
+       "recurrence"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "warranty",
+      "title": "Warranty or guarantee honoured",
+      "meaning": "a promised warranty or guarantee should cover a repeat visit",
+      "records": 134,
+      "share_of_records_used": 0.0159,
+      "rating": {
+       "1-2 stars": 121,
+       "3 stars": 3,
+       "4-5 stars": 8,
+       "no rating": 2
+      },
+      "sources": {
+       "google_play": 110,
+       "apple_store": 19,
+       "trustpilot": 3,
+       "consumercomplaints_in": 2
+      },
+      "signals": [
+       "warranty"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "follow_up",
+      "title": "Reachable follow-up after the visit",
+      "meaning": "after the visit they expect someone to answer, revisit or follow up",
+      "records": 185,
+      "share_of_records_used": 0.022,
+      "rating": {
+       "1-2 stars": 167,
+       "3 stars": 7,
+       "4-5 stars": 11
+      },
+      "sources": {
+       "google_play": 160,
+       "apple_store": 25
+      },
+      "signals": [
+       "after_service_contact",
+       "human_support"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "bill",
+      "title": "Final bill matches what was shown",
+      "meaning": "the final amount should match the price shown or quoted before the work",
+      "records": 26,
+      "share_of_records_used": 0.0031,
+      "rating": {
+       "1-2 stars": 24,
+       "3 stars": 1,
+       "4-5 stars": 1
+      },
+      "sources": {
+       "google_play": 23,
+       "apple_store": 3
+      },
+      "signals": [
+       "bill_vs_quote"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "refund",
+      "title": "Refunds completed when a booking fails",
+      "meaning": "money paid for a cancelled or failed booking should come back",
+      "records": 257,
+      "share_of_records_used": 0.0305,
+      "rating": {
+       "1-2 stars": 240,
+       "3 stars": 1,
+       "4-5 stars": 12,
+       "no rating": 4
+      },
+      "sources": {
+       "google_play": 205,
+       "apple_store": 46,
+       "trustpilot": 2,
+       "consumercomplaints_in": 2,
+       "mouthshut_page_extract": 2
+      },
+      "signals": [
+       "refund"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "continuity",
+      "title": "The same trusted professional next time",
+      "meaning": "a professional who did well should be available again",
+      "records": 65,
+      "share_of_records_used": 0.0077,
+      "rating": {
+       "1-2 stars": 42,
+       "3 stars": 3,
+       "4-5 stars": 20
+      },
+      "sources": {
+       "google_play": 51,
+       "apple_store": 14
+      },
+      "signals": [
+       "continuity"
+      ],
+      "labels": [],
+      "within": []
+     }
+    ],
+    "limitations": [
+     "Expectations are inferred from complaints far more than from satisfied reviews; satisfied customers rarely describe their expectations."
+    ],
+    "data_needed": [
+     "Interviews with customers whose service went well, about what they expected afterwards."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "excerpts_not_published": 18
+   },
+   {
+    "number": 2,
+    "question": "How do customers decide that a home service is needed, and when?",
+    "status": "partially answered",
+    "status_basis": "Reviews mention what triggered the booking, but rarely how or when the decision was made or whether it was planned.",
+    "reviews_speaking_to_question": 215,
+    "reviews_used": 8415,
+    "synthesis": "215 of the reviews used speak to this question (80% of them rated 1-2 stars). Most often: something broke or stopped working (74 reviews): an appliance or fitting failed, so the need was immediate; an event, festival or guests (59 reviews): a festival, guests or a function created the need; an urgent or same-day need (47 reviews): the need was urgent, often with no time to look elsewhere; a routine or recurring schedule (30 reviews): the service is needed on a regular cycle (monthly, weekly, seasonal). Rarely or never mentioned: cover when the regular help is away.",
+    "findings": [
+     {
+      "key": "breakdown",
+      "title": "Something broke or stopped working",
+      "meaning": "an appliance or fitting failed, so the need was immediate",
+      "records": 74,
+      "share_of_records_used": 0.0088,
+      "rating": {
+       "1-2 stars": 68,
+       "4-5 stars": 6
+      },
+      "sources": {
+       "google_play": 63,
+       "apple_store": 10,
+       "trustpilot": 1
+      },
+      "signals": [
+       "breakdown"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "urgent",
+      "title": "An urgent or same-day need",
+      "meaning": "the need was urgent, often with no time to look elsewhere",
+      "records": 47,
+      "share_of_records_used": 0.0056,
+      "rating": {
+       "1-2 stars": 40,
+       "3 stars": 2,
+       "4-5 stars": 5
+      },
+      "sources": {
+       "google_play": 40,
+       "apple_store": 6,
+       "trustpilot": 1
+      },
+      "signals": [
+       "urgent"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "regular_absent",
+      "title": "Cover when the regular help is away",
+      "meaning": "the household's regular maid or help was on leave",
+      "records": 4,
+      "share_of_records_used": 0.0005,
+      "rating": {
+       "1-2 stars": 3,
+       "4-5 stars": 1
+      },
+      "sources": {
+       "google_play": 4
+      },
+      "signals": [
+       "regular_help_absent"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "event",
+      "title": "An event, festival or guests",
+      "meaning": "a festival, guests or a function created the need",
+      "records": 59,
+      "share_of_records_used": 0.007,
+      "rating": {
+       "1-2 stars": 45,
+       "3 stars": 1,
+       "4-5 stars": 12,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 43,
+       "apple_store": 14,
+       "trustpilot": 1,
+       "consumercomplaints_in": 1
+      },
+      "signals": [
+       "event"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "schedule",
+      "title": "A routine or recurring schedule",
+      "meaning": "the service is needed on a regular cycle (monthly, weekly, seasonal)",
+      "records": 30,
+      "share_of_records_used": 0.0036,
+      "rating": {
+       "1-2 stars": 19,
+       "3 stars": 1,
+       "4-5 stars": 9,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 25,
+       "apple_store": 4,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "schedule"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "moving",
+      "title": "Moving into or out of a home",
+      "meaning": "a move created the need",
+      "records": 8,
+      "share_of_records_used": 0.001,
+      "rating": {
+       "1-2 stars": 5,
+       "3 stars": 2,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 5,
+       "apple_store": 2,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "moving"
+      ],
+      "labels": [],
+      "within": []
+     }
+    ],
+    "limitations": [
+     "Reviews describe the trigger only in passing; frequency, planning and the decision process are not recorded.",
+     "Triggers appear mostly in complaints about the visit that followed."
+    ],
+    "data_needed": [
+     "Interviews or a survey asking how the last need arose and whether it was planned."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "excerpts_not_published": 17
+   },
+   {
+    "number": 3,
+    "question": "Who or what do customers turn to when they need the same kind of service again, or a different one?",
+    "status": "partially answered",
+    "status_basis": "Reviewers name where they went instead or would go next; they rarely describe a later booking.",
+    "reviews_speaking_to_question": 455,
+    "reviews_used": 8415,
+    "synthesis": "455 of the reviews used speak to this question (56% of them rated 1-2 stars). Most often: urban company again, or the same professional (185 reviews): they say they will book again or want the same professional; another app (113 reviews): another platform, named (for example Snabbit, Pronto, Yes Madam, NoBroker); family, neighbours, friends or whatsapp mentioned (79 reviews): family, neighbours, friends or WhatsApp appear in the account, rarely as the place a provider came from; a local provider (63 reviews): a local technician, shop or vendor they find themselves.",
+    "findings": [
+     {
+      "key": "uc_again",
+      "title": "Urban Company again, or the same professional",
+      "meaning": "they say they will book again or want the same professional",
+      "records": 185,
+      "share_of_records_used": 0.022,
+      "rating": {
+       "1-2 stars": 59,
+       "3 stars": 3,
+       "4-5 stars": 123
+      },
+      "sources": {
+       "google_play": 157,
+       "apple_store": 28
+      },
+      "signals": [
+       "return_intent",
+       "continuity"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "local",
+      "title": "A local provider",
+      "meaning": "a local technician, shop or vendor they find themselves",
+      "records": 63,
+      "share_of_records_used": 0.0075,
+      "rating": {
+       "1-2 stars": 52,
+       "3 stars": 2,
+       "4-5 stars": 9
+      },
+      "sources": {
+       "google_play": 47,
+       "apple_store": 16
+      },
+      "signals": [
+       "local_provider"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "other_app",
+      "title": "Another app",
+      "meaning": "another platform, named (for example Snabbit, Pronto, Yes Madam, NoBroker)",
+      "records": 113,
+      "share_of_records_used": 0.0134,
+      "rating": {
+       "1-2 stars": 94,
+       "3 stars": 5,
+       "4-5 stars": 13,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 92,
+       "apple_store": 20,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "other_app"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "regular_help",
+      "title": "Their regular help",
+      "meaning": "the household's own maid, cook or regular help",
+      "records": 10,
+      "share_of_records_used": 0.0012,
+      "rating": {
+       "1-2 stars": 5,
+       "3 stars": 1,
+       "4-5 stars": 4
+      },
+      "sources": {
+       "google_play": 8,
+       "apple_store": 2
+      },
+      "signals": [
+       "regular_help"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "brand",
+      "title": "The brand's service centre",
+      "meaning": "the appliance brand's authorised service",
+      "records": 9,
+      "share_of_records_used": 0.0011,
+      "rating": {
+       "1-2 stars": 8,
+       "4-5 stars": 1
+      },
+      "sources": {
+       "google_play": 8,
+       "apple_store": 1
+      },
+      "signals": [
+       "brand_service"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "social",
+      "title": "Family, neighbours, friends or WhatsApp mentioned",
+      "meaning": "family, neighbours, friends or WhatsApp appear in the account, rarely as the place a provider came from",
+      "records": 79,
+      "share_of_records_used": 0.0094,
+      "rating": {
+       "1-2 stars": 32,
+       "3 stars": 4,
+       "4-5 stars": 42,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 64,
+       "apple_store": 14,
+       "consumercomplaints_in": 1
+      },
+      "signals": [
+       "neighbours_family",
+       "whatsapp"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "diy",
+      "title": "Doing it themselves",
+      "meaning": "they fixed or cleaned it themselves",
+      "records": 22,
+      "share_of_records_used": 0.0026,
+      "rating": {
+       "1-2 stars": 20,
+       "4-5 stars": 1,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 19,
+       "apple_store": 2,
+       "consumercomplaints_in": 1
+      },
+      "signals": [
+       "diy"
+      ],
+      "labels": [],
+      "within": []
+     }
+    ],
+    "limitations": [
+     "What reviewers say they will do is not what they did: no later booking is observable.",
+     "Mentions of family, neighbours and WhatsApp are rare and often not about finding a provider."
+    ],
+    "data_needed": [
+     "Interviews about the next need after a completed booking, and whom they turned to."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "excerpts_not_published": 21
+   },
+   {
+    "number": 4,
+    "question": "How do customers describe why they did or did not book again, in their own words?",
+    "status": "answered",
+    "status_basis": "Reviewers state reasons to return or not to return; the reasons are their own words, the grouping is by text signal and label.",
+    "reviews_speaking_to_question": 247,
+    "reviews_used": 8415,
+    "synthesis": "247 of the reviews used speak to this question (76% of them rated 1-2 stars). Most often: not return: support (74 reviews): no way to reach a person, unresolved complaints, refunds; not return: cancellations and reliability (69 reviews): cancellations, no-shows, lateness or rescheduling; not return: price and charges (68 reviews): high or rising prices, extra or hidden charges; not return: work quality (60 reviews): work not done well, damage, problems returning. Rarely or never mentioned: return: fair price.",
+    "findings": [
+     {
+      "key": "r_professional",
+      "title": "Return: the professional",
+      "meaning": "praise for the person who did the work",
+      "records": 14,
+      "share_of_records_used": 0.0017,
+      "rating": {
+       "4-5 stars": 14
+      },
+      "sources": {
+       "google_play": 10,
+       "apple_store": 4
+      },
+      "signals": [
+       "praise_professional"
+      ],
+      "labels": [],
+      "within": [
+       "return_intent",
+       "repeat_use"
+      ]
+     },
+     {
+      "key": "r_punctual",
+      "title": "Return: on time",
+      "meaning": "the professional arrived and finished on time",
+      "records": 29,
+      "share_of_records_used": 0.0034,
+      "rating": {
+       "1-2 stars": 2,
+       "4-5 stars": 27
+      },
+      "sources": {
+       "google_play": 24,
+       "apple_store": 5
+      },
+      "signals": [
+       "punctual"
+      ],
+      "labels": [],
+      "within": [
+       "return_intent",
+       "repeat_use"
+      ]
+     },
+     {
+      "key": "r_convenience",
+      "title": "Return: convenience",
+      "meaning": "easy to book, at home, one app for many services",
+      "records": 17,
+      "share_of_records_used": 0.002,
+      "rating": {
+       "1-2 stars": 2,
+       "4-5 stars": 15
+      },
+      "sources": {
+       "google_play": 12,
+       "apple_store": 5
+      },
+      "signals": [
+       "convenience"
+      ],
+      "labels": [],
+      "within": [
+       "return_intent",
+       "repeat_use"
+      ]
+     },
+     {
+      "key": "r_price",
+      "title": "Return: fair price",
+      "meaning": "the price felt reasonable or better than alternatives",
+      "records": 4,
+      "share_of_records_used": 0.0005,
+      "rating": {
+       "4-5 stars": 4
+      },
+      "sources": {
+       "google_play": 3,
+       "apple_store": 1
+      },
+      "signals": [
+       "price_fair"
+      ],
+      "labels": [],
+      "within": [
+       "return_intent",
+       "repeat_use"
+      ]
+     },
+     {
+      "key": "r_trust",
+      "title": "Return: trust and safety",
+      "meaning": "verified, trustworthy professionals at home",
+      "records": 10,
+      "share_of_records_used": 0.0012,
+      "rating": {
+       "1-2 stars": 6,
+       "4-5 stars": 4
+      },
+      "sources": {
+       "google_play": 7,
+       "apple_store": 3
+      },
+      "signals": [
+       "trust_safety"
+      ],
+      "labels": [],
+      "within": [
+       "return_intent",
+       "repeat_use"
+      ]
+     },
+     {
+      "key": "n_booking",
+      "title": "Not return: cancellations and reliability",
+      "meaning": "cancellations, no-shows, lateness or rescheduling",
+      "records": 69,
+      "share_of_records_used": 0.0082,
+      "rating": {
+       "1-2 stars": 66,
+       "3 stars": 1,
+       "4-5 stars": 2
+      },
+      "sources": {
+       "google_play": 58,
+       "apple_store": 11
+      },
+      "signals": [],
+      "labels": [
+       "booking"
+      ],
+      "within": [
+       "non_return",
+       "lapse"
+      ]
+     },
+     {
+      "key": "n_support",
+      "title": "Not return: support",
+      "meaning": "no way to reach a person, unresolved complaints, refunds",
+      "records": 74,
+      "share_of_records_used": 0.0088,
+      "rating": {
+       "1-2 stars": 70,
+       "3 stars": 2,
+       "4-5 stars": 1,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 57,
+       "apple_store": 16,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [],
+      "labels": [
+       "support"
+      ],
+      "within": [
+       "non_return",
+       "lapse"
+      ]
+     },
+     {
+      "key": "n_price",
+      "title": "Not return: price and charges",
+      "meaning": "high or rising prices, extra or hidden charges",
+      "records": 68,
+      "share_of_records_used": 0.0081,
+      "rating": {
+       "1-2 stars": 62,
+       "3 stars": 3,
+       "4-5 stars": 3
+      },
+      "sources": {
+       "google_play": 53,
+       "apple_store": 15
+      },
+      "signals": [],
+      "labels": [
+       "pricing"
+      ],
+      "within": [
+       "non_return",
+       "lapse"
+      ]
+     },
+     {
+      "key": "n_quality",
+      "title": "Not return: work quality",
+      "meaning": "work not done well, damage, problems returning",
+      "records": 60,
+      "share_of_records_used": 0.0071,
+      "rating": {
+       "1-2 stars": 59,
+       "3 stars": 1
+      },
+      "sources": {
+       "google_play": 50,
+       "apple_store": 10
+      },
+      "signals": [],
+      "labels": [
+       "quality"
+      ],
+      "within": [
+       "non_return",
+       "lapse"
+      ]
+     },
+     {
+      "key": "n_conduct",
+      "title": "Not return: conduct and trust",
+      "meaning": "rude or dishonest behaviour, safety concerns",
+      "records": 51,
+      "share_of_records_used": 0.0061,
+      "rating": {
+       "1-2 stars": 49,
+       "3 stars": 1,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 37,
+       "apple_store": 13,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [],
+      "labels": [
+       "conduct"
+      ],
+      "within": [
+       "non_return",
+       "lapse"
+      ]
+     },
+     {
+      "key": "n_availability",
+      "title": "Not return: nobody available when needed",
+      "meaning": "no slot or professional when the need came up",
+      "records": 16,
+      "share_of_records_used": 0.0019,
+      "rating": {
+       "1-2 stars": 14,
+       "4-5 stars": 2
+      },
+      "sources": {
+       "google_play": 13,
+       "apple_store": 3
+      },
+      "signals": [
+       "availability_gap"
+      ],
+      "labels": [],
+      "within": [
+       "non_return",
+       "lapse"
+      ]
+     }
+    ],
+    "limitations": [
+     "Stated intentions, not observed behaviour.",
+     "A review can give several reasons; reasons are not ranked by importance."
+    ],
+    "data_needed": [
+     "Booking histories, or interviews, to tie stated reasons to what customers actually did."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "excerpts_not_published": 31
+   },
+   {
+    "number": 5,
+    "question": "What do customers do outside the app (local providers, neighbours, family, WhatsApp groups)?",
+    "status": "partially answered",
+    "status_basis": "Reviewers mention local providers, other apps and contacting professionals directly; family, neighbours and WhatsApp are rarely mentioned.",
+    "reviews_speaking_to_question": 278,
+    "reviews_used": 8415,
+    "synthesis": "278 of the reviews used speak to this question (70% of them rated 1-2 stars). Most often: use another app (113 reviews): they use or compare another platform; family, neighbours or friends mentioned (70 reviews): family, neighbours or friends appear in the account, rarely as the place a provider came from; use a local provider (63 reviews): they compare with or switch to local technicians, shops or vendors; contact a professional directly, off the app (13 reviews): a professional's own number or booking outside the app.",
+    "findings": [
+     {
+      "key": "local",
+      "title": "Use a local provider",
+      "meaning": "they compare with or switch to local technicians, shops or vendors",
+      "records": 63,
+      "share_of_records_used": 0.0075,
+      "rating": {
+       "1-2 stars": 52,
+       "3 stars": 2,
+       "4-5 stars": 9
+      },
+      "sources": {
+       "google_play": 47,
+       "apple_store": 16
+      },
+      "signals": [
+       "local_provider"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "other_app",
+      "title": "Use another app",
+      "meaning": "they use or compare another platform",
+      "records": 113,
+      "share_of_records_used": 0.0134,
+      "rating": {
+       "1-2 stars": 94,
+       "3 stars": 5,
+       "4-5 stars": 13,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 92,
+       "apple_store": 20,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "other_app"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "off_app",
+      "title": "Contact a professional directly, off the app",
+      "meaning": "a professional's own number or booking outside the app",
+      "records": 13,
+      "share_of_records_used": 0.0015,
+      "rating": {
+       "1-2 stars": 12,
+       "4-5 stars": 1
+      },
+      "sources": {
+       "google_play": 10,
+       "apple_store": 3
+      },
+      "signals": [
+       "off_app"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "regular_help",
+      "title": "Rely on their regular help",
+      "meaning": "their own maid or regular help covers the need",
+      "records": 10,
+      "share_of_records_used": 0.0012,
+      "rating": {
+       "1-2 stars": 5,
+       "3 stars": 1,
+       "4-5 stars": 4
+      },
+      "sources": {
+       "google_play": 8,
+       "apple_store": 2
+      },
+      "signals": [
+       "regular_help"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "neighbours_family",
+      "title": "Family, neighbours or friends mentioned",
+      "meaning": "family, neighbours or friends appear in the account, rarely as the place a provider came from",
+      "records": 70,
+      "share_of_records_used": 0.0083,
+      "rating": {
+       "1-2 stars": 24,
+       "3 stars": 4,
+       "4-5 stars": 41,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 55,
+       "apple_store": 14,
+       "consumercomplaints_in": 1
+      },
+      "signals": [
+       "neighbours_family"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "whatsapp",
+      "title": "Use WhatsApp",
+      "meaning": "a WhatsApp message or group",
+      "records": 9,
+      "share_of_records_used": 0.0011,
+      "rating": {
+       "1-2 stars": 8,
+       "4-5 stars": 1
+      },
+      "sources": {
+       "google_play": 9
+      },
+      "signals": [
+       "whatsapp"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "brand",
+      "title": "Call the brand's service centre",
+      "meaning": "authorised brand service",
+      "records": 9,
+      "share_of_records_used": 0.0011,
+      "rating": {
+       "1-2 stars": 8,
+       "4-5 stars": 1
+      },
+      "sources": {
+       "google_play": 8,
+       "apple_store": 1
+      },
+      "signals": [
+       "brand_service"
+      ],
+      "labels": [],
+      "within": []
+     }
+    ],
+    "limitations": [
+     "Public reviews are written about the app, so behaviour outside it is under-reported.",
+     "A mention of a local provider is often a price comparison, not a statement of what they did."
+    ],
+    "data_needed": [
+     "Interviews or a survey on how they found providers before and since using Urban Company."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "excerpts_not_published": 21
+   },
+   {
+    "number": 6,
+    "question": "What separates customers who return from customers who do not, in their own accounts?",
+    "status": "partially answered",
+    "status_basis": "Compares reviews that state an intention to return with reviews that state they will not, or that things used to be better. These are statements in reviews, not verified repeat bookings.",
+    "reviews_speaking_to_question": 402,
+    "reviews_used": 8415,
+    "synthesis": "402 of the reviews used speak to this question (65% of them rated 1-2 stars). Most often: say they will return or recommend (125 reviews): reviews stating they will book again or recommend; say they will not return or have switched (120 reviews): reviews stating they will not use it again, uninstalled or switched; say it used to be better (110 reviews): reviews contrasting an earlier good experience with now; ask for the same professional (65 reviews): reviews asking to keep or rebook a known professional.",
+    "findings": [
+     {
+      "key": "return_group",
+      "title": "Say they will return or recommend",
+      "meaning": "reviews stating they will book again or recommend",
+      "records": 125,
+      "share_of_records_used": 0.0149,
+      "rating": {
+       "1-2 stars": 21,
+       "4-5 stars": 104
+      },
+      "sources": {
+       "google_play": 109,
+       "apple_store": 16
+      },
+      "signals": [
+       "return_intent"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "non_return_group",
+      "title": "Say they will not return or have switched",
+      "meaning": "reviews stating they will not use it again, uninstalled or switched",
+      "records": 120,
+      "share_of_records_used": 0.0143,
+      "rating": {
+       "1-2 stars": 118,
+       "4-5 stars": 2
+      },
+      "sources": {
+       "google_play": 98,
+       "apple_store": 22
+      },
+      "signals": [
+       "non_return"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "lapse_group",
+      "title": "Say it used to be better",
+      "meaning": "reviews contrasting an earlier good experience with now",
+      "records": 110,
+      "share_of_records_used": 0.0131,
+      "rating": {
+       "1-2 stars": 96,
+       "3 stars": 6,
+       "4-5 stars": 7,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 90,
+       "apple_store": 19,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "lapse"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "continuity_group",
+      "title": "Ask for the same professional",
+      "meaning": "reviews asking to keep or rebook a known professional",
+      "records": 65,
+      "share_of_records_used": 0.0077,
+      "rating": {
+       "1-2 stars": 42,
+       "3 stars": 3,
+       "4-5 stars": 20
+      },
+      "sources": {
+       "google_play": 51,
+       "apple_store": 14
+      },
+      "signals": [
+       "continuity"
+      ],
+      "labels": [],
+      "within": []
+     }
+    ],
+    "limitations": [
+     "No review establishes an actual later booking; groups are what reviewers say.",
+     "Reviewers who return quietly rarely write a review, so the 'return' group is small and mostly short praise."
+    ],
+    "data_needed": [
+     "Booking histories (booked again within 90 days or not) linked to feedback, or interviews with both groups."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "comparison": [
+     {
+      "Group (as stated in the review)": "Say they will return or recommend",
+      "Reviews": 125,
+      "1-2 stars (rating)": 21,
+      "4-5 stars (rating)": 104,
+      "mentions praise for the professional": "10%",
+      "mentions on time": "22%",
+      "mentions convenience": "11%",
+      "mentions fair price": "2%",
+      "mentions same professional": "2%",
+      "mentions nobody available": "0%",
+      "mentions prices changing": "0%",
+      "mentions cancellation or rescheduling": "7%",
+      "mentions reaching a person": "1%",
+      "most frequent pain points": "booking 10, conduct 9, support 6, quality 6"
+     },
+     {
+      "Group (as stated in the review)": "Say they will not return or have switched",
+      "Reviews": 120,
+      "1-2 stars (rating)": 118,
+      "4-5 stars (rating)": 2,
+      "mentions praise for the professional": "2%",
+      "mentions on time": "5%",
+      "mentions convenience": "3%",
+      "mentions fair price": "2%",
+      "mentions same professional": "2%",
+      "mentions nobody available": "7%",
+      "mentions prices changing": "1%",
+      "mentions cancellation or rescheduling": "26%",
+      "mentions reaching a person": "2%",
+      "most frequent pain points": "booking 35, support 34, pricing 32, conduct 30"
+     },
+     {
+      "Group (as stated in the review)": "Say it used to be better",
+      "Reviews": 110,
+      "1-2 stars (rating)": 96,
+      "4-5 stars (rating)": 7,
+      "3 stars (rating)": 6,
+      "no rating (rating)": 1,
+      "mentions praise for the professional": "0%",
+      "mentions on time": "3%",
+      "mentions convenience": "3%",
+      "mentions fair price": "4%",
+      "mentions same professional": "6%",
+      "mentions nobody available": "8%",
+      "mentions prices changing": "8%",
+      "mentions cancellation or rescheduling": "30%",
+      "mentions reaching a person": "1%",
+      "most frequent pain points": "support 44, quality 38, pricing 37, booking 35"
+     },
+     {
+      "Group (as stated in the review)": "Ask for the same professional",
+      "Reviews": 65,
+      "4-5 stars (rating)": 20,
+      "1-2 stars (rating)": 42,
+      "3 stars (rating)": 3,
+      "mentions praise for the professional": "0%",
+      "mentions on time": "0%",
+      "mentions convenience": "2%",
+      "mentions fair price": "3%",
+      "mentions same professional": "100%",
+      "mentions nobody available": "6%",
+      "mentions prices changing": "9%",
+      "mentions cancellation or rescheduling": "28%",
+      "mentions reaching a person": "6%",
+      "most frequent pain points": "booking 20, pricing 20, support 19, conduct 16"
+     }
+    ],
+    "excerpts_not_published": 12
+   },
+   {
+    "number": 7,
+    "question": "How do these patterns differ by service category, city, household type and how the customer first found Urban Company?",
+    "status": "partially answered",
+    "status_basis": "Only source platform, star rating and publication month are recorded fields. Service category, city, household type and acquisition source are not fields; text mentions are shown only as tentative signals, and comparisons by city, household type and acquisition source are unavailable.",
+    "reviews_speaking_to_question": 616,
+    "reviews_used": 8415,
+    "synthesis": "Only source platform, star rating and publication month are recorded for the 8,415 reviews used; google_play holds 88% of them, so platform differences mostly reflect volume. say they will return or recommend (125 reviews): 17% rated 1-2 stars, present in 4 of 4 months, most often mentioning cleaning & house help (36 reviews; tentative); say they will not return or have switched (120 reviews): 98% rated 1-2 stars, present in 4 of 4 months, most often mentioning repair & installation (65 reviews; tentative); say it used to be better (110 reviews): 87% rated 1-2 stars, present in 4 of 4 months, most often mentioning cleaning & house help (40 reviews; tentative); ask for the same professional (65 reviews): 65% rated 1-2 stars, present in 4 of 4 months, most often mentioning cleaning & house help (32 reviews; tentative); nobody available when needed (190 reviews): 83% rated 1-2 stars, present in 4 of 4 months, most often mentioning cleaning & house help (76 reviews; tentative); prices changing for repeat use (60 reviews): 58% rated 1-2 stars, present in 4 of 4 months, most often mentioning cleaning & house help (21 reviews; tentative). City, household type and acquisition source are not recorded, so those comparisons are unavailable.",
+    "findings": [
+     {
+      "key": "return_group",
+      "title": "Say they will return or recommend",
+      "meaning": "",
+      "records": 125,
+      "share_of_records_used": 0.0149,
+      "rating": {
+       "1-2 stars": 21,
+       "4-5 stars": 104
+      },
+      "sources": {
+       "google_play": 109,
+       "apple_store": 16
+      },
+      "signals": [
+       "return_intent"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "non_return_group",
+      "title": "Say they will not return or have switched",
+      "meaning": "",
+      "records": 120,
+      "share_of_records_used": 0.0143,
+      "rating": {
+       "1-2 stars": 118,
+       "4-5 stars": 2
+      },
+      "sources": {
+       "google_play": 98,
+       "apple_store": 22
+      },
+      "signals": [
+       "non_return"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "lapse_group",
+      "title": "Say it used to be better",
+      "meaning": "",
+      "records": 110,
+      "share_of_records_used": 0.0131,
+      "rating": {
+       "1-2 stars": 96,
+       "3 stars": 6,
+       "4-5 stars": 7,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 90,
+       "apple_store": 19,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "lapse"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "continuity_group",
+      "title": "Ask for the same professional",
+      "meaning": "",
+      "records": 65,
+      "share_of_records_used": 0.0077,
+      "rating": {
+       "1-2 stars": 42,
+       "3 stars": 3,
+       "4-5 stars": 20
+      },
+      "sources": {
+       "google_play": 51,
+       "apple_store": 14
+      },
+      "signals": [
+       "continuity"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "availability_group",
+      "title": "Nobody available when needed",
+      "meaning": "",
+      "records": 190,
+      "share_of_records_used": 0.0226,
+      "rating": {
+       "1-2 stars": 158,
+       "3 stars": 12,
+       "4-5 stars": 19,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 162,
+       "apple_store": 27,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "availability_gap"
+      ],
+      "labels": [],
+      "within": []
+     },
+     {
+      "key": "price_drift_group",
+      "title": "Prices changing for repeat use",
+      "meaning": "",
+      "records": 60,
+      "share_of_records_used": 0.0071,
+      "rating": {
+       "1-2 stars": 35,
+       "3 stars": 9,
+       "4-5 stars": 15,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 45,
+       "apple_store": 14,
+       "consumercomplaints_in": 1
+      },
+      "signals": [
+       "price_drift"
+      ],
+      "labels": [],
+      "within": []
+     }
+    ],
+    "limitations": [
+     "City, household type and acquisition source are not recorded; free-text mentions are rare and unreliable.",
+     "Service category is inferred from words in the review (tentative); a review can mention several categories.",
+     "Source platforms differ greatly in size (Google Play dominates), so platform differences mostly reflect volume."
+    ],
+    "data_needed": [
+     "Booking records or a survey with service category, city, household type and acquisition channel."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "dimensions": {
+     "recorded_fields": {
+      "source platform": {
+       "all reviews used": {
+        "apple_store": 979,
+        "consumercomplaints_in": 5,
+        "google_play": 7420,
+        "mouthshut_page_extract": 7,
+        "trustpilot": 4
+       },
+       "Say they will return or recommend": {
+        "apple_store": 16,
+        "google_play": 109
+       },
+       "Say they will not return or have switched": {
+        "apple_store": 22,
+        "google_play": 98
+       },
+       "Say it used to be better": {
+        "apple_store": 19,
+        "google_play": 90,
+        "mouthshut_page_extract": 1
+       },
+       "Ask for the same professional": {
+        "apple_store": 14,
+        "google_play": 51
+       },
+       "Nobody available when needed": {
+        "apple_store": 27,
+        "google_play": 162,
+        "mouthshut_page_extract": 1
+       },
+       "Prices changing for repeat use": {
+        "apple_store": 14,
+        "consumercomplaints_in": 1,
+        "google_play": 45
+       }
+      },
+      "star rating": {
+       "all reviews used": {
+        "1-2 stars": 3322,
+        "3 stars": 312,
+        "4-5 stars": 4769,
+        "no rating": 12
+       },
+       "Say they will return or recommend": {
+        "1-2 stars": 21,
+        "4-5 stars": 104
+       },
+       "Say they will not return or have switched": {
+        "1-2 stars": 118,
+        "4-5 stars": 2
+       },
+       "Say it used to be better": {
+        "1-2 stars": 96,
+        "3 stars": 6,
+        "4-5 stars": 7,
+        "no rating": 1
+       },
+       "Ask for the same professional": {
+        "1-2 stars": 42,
+        "3 stars": 3,
+        "4-5 stars": 20
+       },
+       "Nobody available when needed": {
+        "1-2 stars": 158,
+        "3 stars": 12,
+        "4-5 stars": 19,
+        "no rating": 1
+       },
+       "Prices changing for repeat use": {
+        "1-2 stars": 35,
+        "3 stars": 9,
+        "4-5 stars": 15,
+        "no rating": 1
+       }
+      },
+      "publication month": {
+       "all reviews used": {
+        "2026-08": 2022,
+        "2026-09": 2317,
+        "2026-10": 2654,
+        "2026-11": 1422
+       },
+       "Say they will return or recommend": {
+        "2026-08": 30,
+        "2026-09": 24,
+        "2026-10": 38,
+        "2026-11": 33
+       },
+       "Say they will not return or have switched": {
+        "2026-08": 26,
+        "2026-09": 36,
+        "2026-10": 43,
+        "2026-11": 15
+       },
+       "Say it used to be better": {
+        "2026-08": 31,
+        "2026-09": 24,
+        "2026-10": 37,
+        "2026-11": 18
+       },
+       "Ask for the same professional": {
+        "2026-08": 17,
+        "2026-09": 19,
+        "2026-10": 25,
+        "2026-11": 4
+       },
+       "Nobody available when needed": {
+        "2026-08": 44,
+        "2026-09": 48,
+        "2026-10": 65,
+        "2026-11": 33
+       },
+       "Prices changing for repeat use": {
+        "2026-08": 14,
+        "2026-09": 18,
+        "2026-10": 21,
+        "2026-11": 7
+       }
+      }
+     },
+     "tentative_text_derived": {
+      "service category (words in the review; tentative)": {
+       "all reviews used": {
+        "beauty & wellness": 199,
+        "cleaning & house help": 1242,
+        "no category words": 6310,
+        "repair & installation": 812
+       },
+       "Say they will return or recommend": {
+        "beauty & wellness": 6,
+        "cleaning & house help": 36,
+        "no category words": 67,
+        "repair & installation": 22
+       },
+       "Say they will not return or have switched": {
+        "beauty & wellness": 8,
+        "cleaning & house help": 28,
+        "no category words": 34,
+        "repair & installation": 65
+       },
+       "Say it used to be better": {
+        "beauty & wellness": 7,
+        "cleaning & house help": 40,
+        "no category words": 52,
+        "repair & installation": 19
+       },
+       "Ask for the same professional": {
+        "beauty & wellness": 2,
+        "cleaning & house help": 32,
+        "no category words": 27,
+        "repair & installation": 7
+       },
+       "Nobody available when needed": {
+        "beauty & wellness": 9,
+        "cleaning & house help": 76,
+        "no category words": 83,
+        "repair & installation": 30
+       },
+       "Prices changing for repeat use": {
+        "beauty & wellness": 2,
+        "cleaning & house help": 21,
+        "no category words": 34,
+        "repair & installation": 4
+       }
+      },
+      "city named in the text (tentative; not compared)": 63,
+      "household cues in the text (tentative; not compared)": {
+       "children mentioned": 9,
+       "older family members mentioned": 22,
+       "working household mentioned": 29,
+       "living alone mentioned": 3
+      },
+      "acquisition cues in the text (tentative; not compared)": 47
+     },
+     "unavailable": {
+      "city": "Not a field. City names appear in few reviews, without a way to check them, so no comparison is made.",
+      "household type": "Not a field. Words such as 'kids' or 'mother' are tentative cues only; no comparison is made.",
+      "how the customer first found Urban Company": "Not a field, and almost never stated; no comparison is made."
+     }
+    },
+    "excerpts_not_published": 12
+   },
+   {
+    "number": 8,
+    "question": "What unmet needs emerge consistently across the reviews?",
+    "status": "answered",
+    "status_basis": "Needs are shown with where they recur in the collected reviews: publication months, sources, and tentative service groupings inferred from the review's words. Recurrence is not prevalence and does not define customer segments.",
+    "reviews_speaking_to_question": 2160,
+    "reviews_used": 8415,
+    "synthesis": "2,160 of the reviews used speak to this question (88% of them rated 1-2 stars). Most often: bookings that happen as booked (1,164 reviews): no last-minute cancellation, no-show or unasked rescheduling; reaching a person when something goes wrong (1,145 reviews): talk to a human instead of a bot; get a complaint resolved; a slot when the need arises (190 reviews): a professional available at the time of need; a fix that lasts, and a warranty that is honoured (153 reviews): the problem stays solved, and warranties are kept. Recurrence in the collected reviews (not prevalence, and not customer segments): 7 of 7 needs are mentioned in every publication month in the input (2026-08 to 2026-11; the window ends 2026-11-28, and the latest review used was published 2026-11-21). Each also appears in reviews whose wording points to each of the 3 tentative service groupings (cleaning & house help, repair & installation, beauty & wellness; inferred from words, not a recorded field). Almost all of the evidence comes from Google Play and the App Store: 5 needs also appear in the smaller sources (at most 9 reviews each), and 2 appear only in Google Play and App Store reviews (keeping a trusted professional, packages that fit the household).",
+    "findings": [
+     {
+      "key": "continuity",
+      "title": "Keeping a trusted professional",
+      "meaning": "rebook or keep a professional who did well",
+      "records": 65,
+      "share_of_records_used": 0.0077,
+      "rating": {
+       "1-2 stars": 42,
+       "3 stars": 3,
+       "4-5 stars": 20
+      },
+      "sources": {
+       "google_play": 51,
+       "apple_store": 14
+      },
+      "signals": [
+       "continuity"
+      ],
+      "labels": [],
+      "within": [],
+      "recurrence": {
+       "publication months": "4 of 4",
+       "sources": 2,
+       "reviews from sources other than Google Play and the App Store": 0,
+       "tentative service groupings": "3 of 3"
+      }
+     },
+     {
+      "key": "human_support",
+      "title": "Reaching a person when something goes wrong",
+      "meaning": "talk to a human instead of a bot; get a complaint resolved",
+      "records": 1145,
+      "share_of_records_used": 0.1361,
+      "rating": {
+       "1-2 stars": 1077,
+       "3 stars": 37,
+       "4-5 stars": 23,
+       "no rating": 8
+      },
+      "sources": {
+       "google_play": 946,
+       "apple_store": 190,
+       "consumercomplaints_in": 4,
+       "mouthshut_page_extract": 4,
+       "trustpilot": 1
+      },
+      "signals": [
+       "human_support"
+      ],
+      "labels": [
+       "support"
+      ],
+      "within": [],
+      "recurrence": {
+       "publication months": "4 of 4",
+       "sources": 5,
+       "reviews from sources other than Google Play and the App Store": 9,
+       "tentative service groupings": "3 of 3"
+      }
+     },
+     {
+      "key": "availability",
+      "title": "A slot when the need arises",
+      "meaning": "a professional available at the time of need",
+      "records": 190,
+      "share_of_records_used": 0.0226,
+      "rating": {
+       "1-2 stars": 158,
+       "3 stars": 12,
+       "4-5 stars": 19,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 162,
+       "apple_store": 27,
+       "mouthshut_page_extract": 1
+      },
+      "signals": [
+       "availability_gap"
+      ],
+      "labels": [],
+      "within": [],
+      "recurrence": {
+       "publication months": "4 of 4",
+       "sources": 3,
+       "reviews from sources other than Google Play and the App Store": 1,
+       "tentative service groupings": "3 of 3"
+      }
+     },
+     {
+      "key": "reliability",
+      "title": "Bookings that happen as booked",
+      "meaning": "no last-minute cancellation, no-show or unasked rescheduling",
+      "records": 1164,
+      "share_of_records_used": 0.1383,
+      "rating": {
+       "1-2 stars": 1036,
+       "3 stars": 65,
+       "4-5 stars": 58,
+       "no rating": 5
+      },
+      "sources": {
+       "google_play": 963,
+       "apple_store": 195,
+       "mouthshut_page_extract": 4,
+       "trustpilot": 1,
+       "consumercomplaints_in": 1
+      },
+      "signals": [],
+      "labels": [
+       "booking"
+      ],
+      "within": [],
+      "recurrence": {
+       "publication months": "4 of 4",
+       "sources": 5,
+       "reviews from sources other than Google Play and the App Store": 6,
+       "tentative service groupings": "3 of 3"
+      }
+     },
+     {
+      "key": "predictable_price",
+      "title": "Predictable, stable prices",
+      "meaning": "the price shown is the price paid, and does not keep rising",
+      "records": 86,
+      "share_of_records_used": 0.0102,
+      "rating": {
+       "1-2 stars": 59,
+       "3 stars": 10,
+       "4-5 stars": 16,
+       "no rating": 1
+      },
+      "sources": {
+       "google_play": 68,
+       "apple_store": 17,
+       "consumercomplaints_in": 1
+      },
+      "signals": [
+       "price_drift",
+       "bill_vs_quote"
+      ],
+      "labels": [],
+      "within": [],
+      "recurrence": {
+       "publication months": "4 of 4",
+       "sources": 3,
+       "reviews from sources other than Google Play and the App Store": 1,
+       "tentative service groupings": "3 of 3"
+      }
+     },
+     {
+      "key": "lasting_fix",
+      "title": "A fix that lasts, and a warranty that is honoured",
+      "meaning": "the problem stays solved, and warranties are kept",
+      "records": 153,
+      "share_of_records_used": 0.0182,
+      "rating": {
+       "1-2 stars": 139,
+       "3 stars": 3,
+       "4-5 stars": 8,
+       "no rating": 3
+      },
+      "sources": {
+       "google_play": 127,
+       "apple_store": 20,
+       "trustpilot": 3,
+       "consumercomplaints_in": 3
+      },
+      "signals": [
+       "recurrence",
+       "warranty"
+      ],
+      "labels": [],
+      "within": [],
+      "recurrence": {
+       "publication months": "4 of 4",
+       "sources": 4,
+       "reviews from sources other than Google Play and the App Store": 6,
+       "tentative service groupings": "3 of 3"
+      }
+     },
+     {
+      "key": "flexible_packages",
+      "title": "Packages that fit the household",
+      "meaning": "single-room options, usable packs, enough time per visit",
+      "records": 100,
+      "share_of_records_used": 0.0119,
+      "rating": {
+       "1-2 stars": 83,
+       "3 stars": 6,
+       "4-5 stars": 11
+      },
+      "sources": {
+       "google_play": 88,
+       "apple_store": 12
+      },
+      "signals": [
+       "package_flex"
+      ],
+      "labels": [
+       "packages"
+      ],
+      "within": [],
+      "recurrence": {
+       "publication months": "4 of 4",
+       "sources": 2,
+       "reviews from sources other than Google Play and the App Store": 0,
+       "tentative service groupings": "3 of 3"
+      }
+     }
+    ],
+    "limitations": [
+     "Consistency across sources mostly reflects Google Play and the Apple App Store; the other sources are very small."
+    ],
+    "data_needed": [
+     "Interviews to check which of these needs matter at the moment of the next booking."
+    ],
+    "interpretation_note": "Counts are reviews whose text matches the finding's signals or labels: exploratory, not prevalence, not causes, and not evidence that anyone did or did not book again.",
+    "excerpts_not_published": 21
+   }
+  ],
+  "survey_and_interviews": "Not supplied. Survey and interview evidence is kept separate and never pooled with review counts."
+ },
+ "segments": {
+  "by_channel": {
+   "columns": [
+    "Pain point",
+    "Apple App Store",
+    "ConsumerComplaints.in",
+    "Google Play",
+    "MouthShut (from the supplied page crawl)",
+    "Trustpilot"
+   ],
+   "rows": [
+    [
+     "Customer Support & Issue Resolution",
+     182,
+     4,
+     866,
+     4,
+     1
+    ],
+    [
+     "App Usability & Service Discovery",
+     41,
+     0,
+     187,
+     0,
+     0
+    ],
+    [
+     "Booking, Scheduling & Arrival Reliability",
+     178,
+     1,
+     876,
+     4,
+     1
+    ],
+    [
+     "Service Quality & Incomplete Outcomes",
+     86,
+     0,
+     420,
+     2,
+     4
+    ],
+    [
+     "Pricing & Unexpected Charges",
+     122,
+     2,
+     711,
+     2,
+     1
+    ],
+    [
+     "Professional Conduct & Trust",
+     135,
+     3,
+     639,
+     4,
+     2
+    ],
+    [
+     "Own-brand Device Reliability",
+     11,
+     1,
+     41,
+     0,
+     1
+    ],
+    [
+     "Packages, Memberships & Minimum Orders",
+     7,
+     0,
+     39,
+     0,
+     0
+    ]
+   ]
+  },
+  "by_rating": {
+   "columns": [
+    "Pain point",
+    "1 star",
+    "2 star",
+    "3 star",
+    "4 star",
+    "5 star",
+    "not stated"
+   ],
+   "rows": [
+    [
+     "Customer Support & Issue Resolution",
+     954,
+     50,
+     28,
+     11,
+     6,
+     8
+    ],
+    [
+     "App Usability & Service Discovery",
+     152,
+     23,
+     21,
+     20,
+     12,
+     0
+    ],
+    [
+     "Booking, Scheduling & Arrival Reliability",
+     872,
+     73,
+     61,
+     34,
+     15,
+     5
+    ],
+    [
+     "Service Quality & Incomplete Outcomes",
+     422,
+     32,
+     22,
+     19,
+     15,
+     2
+    ],
+    [
+     "Pricing & Unexpected Charges",
+     526,
+     83,
+     92,
+     87,
+     46,
+     4
+    ],
+    [
+     "Professional Conduct & Trust",
+     709,
+     38,
+     15,
+     6,
+     8,
+     7
+    ],
+    [
+     "Own-brand Device Reliability",
+     50,
+     3,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     "Packages, Memberships & Minimum Orders",
+     38,
+     7,
+     0,
+     1,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "opportunities": {
+  "rows": [
+   {
+    "Opportunity area": "Service recovery and escalation redesign",
+    "Pain point": "Customer Support & Issue Resolution",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 1057,
+    "Rated 1-2 stars": "1,004 of 1,049",
+    "Evidence indicator": 97.7,
+    "Channels": 5
+   },
+   {
+    "Opportunity area": "Serviceability and discovery clarity",
+    "Pain point": "App Usability & Service Discovery",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 228,
+    "Rated 1-2 stars": "175 of 228",
+    "Evidence indicator": 49.1,
+    "Channels": 2
+   },
+   {
+    "Opportunity area": "Reliable booking and proactive delay communication",
+    "Pain point": "Booking, Scheduling & Arrival Reliability",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 1060,
+    "Rated 1-2 stars": "945 of 1,055",
+    "Evidence indicator": 94.8,
+    "Channels": 5
+   },
+   {
+    "Opportunity area": "Quality assurance and rework assurance",
+    "Pain point": "Service Quality & Incomplete Outcomes",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 512,
+    "Rated 1-2 stars": "454 of 510",
+    "Evidence indicator": 68.7,
+    "Channels": 4
+   },
+   {
+    "Opportunity area": "Upfront pricing and digital approval",
+    "Pain point": "Pricing & Unexpected Charges",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 838,
+    "Rated 1-2 stars": "609 of 834",
+    "Evidence indicator": 76.0,
+    "Channels": 5
+   },
+   {
+    "Opportunity area": "Partner conduct and trust controls",
+    "Pain point": "Professional Conduct & Trust",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 783,
+    "Rated 1-2 stars": "747 of 776",
+    "Evidence indicator": 85.1,
+    "Channels": 5
+   },
+   {
+    "Opportunity area": "Own-brand Device Reliability",
+    "Pain point": "Own-brand Device Reliability",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 54,
+    "Rated 1-2 stars": "53 of 53",
+    "Evidence indicator": 52.5,
+    "Channels": 4
+   },
+   {
+    "Opportunity area": "Packages, Memberships & Minimum Orders",
+    "Pain point": "Packages, Memberships & Minimum Orders",
+    "Status": "Hypothesis — not validated",
+    "Reviews classified": 46,
+    "Rated 1-2 stars": "45 of 46",
+    "Evidence indicator": 51.1,
+    "Channels": 2
+   }
+  ],
+  "areas": [
+   {
+    "intervention": "Reduce friction when customers report unresolved service problems.",
+    "outcome": "A more reliable and transparent service experience.",
+    "metrics": [
+     "90-day repeat booking rate",
+     "Issue resolution time",
+     "Post-service CSAT",
+     "Booking cancellation rate"
+    ]
+   },
+   {
+    "intervention": "Make available services, locations and booking options easier to understand.",
+    "outcome": "A more reliable and transparent service experience.",
+    "metrics": [
+     "90-day repeat booking rate",
+     "Issue resolution time",
+     "Post-service CSAT",
+     "Booking cancellation rate"
+    ]
+   },
+   {
+    "intervention": "Improve arrival reliability, rescheduling transparency and customer updates.",
+    "outcome": "A more reliable and transparent service experience.",
+    "metrics": [
+     "90-day repeat booking rate",
+     "Issue resolution time",
+     "Post-service CSAT",
+     "Booking cancellation rate"
+    ]
+   },
+   {
+    "intervention": "Improve job completion checks and provide a clear route to rework.",
+    "outcome": "A more reliable and transparent service experience.",
+    "metrics": [
+     "90-day repeat booking rate",
+     "Issue resolution time",
+     "Post-service CSAT",
+     "Booking cancellation rate"
+    ]
+   },
+   {
+    "intervention": "Make add-on charges and scope changes transparent before work proceeds.",
+    "outcome": "A more reliable and transparent service experience.",
+    "metrics": [
+     "90-day repeat booking rate",
+     "Issue resolution time",
+     "Post-service CSAT",
+     "Booking cancellation rate"
+    ]
+   },
+   {
+    "intervention": "Strengthen partner conduct standards and reporting mechanisms.",
+    "outcome": "A more reliable and transparent service experience.",
+    "metrics": [
+     "90-day repeat booking rate",
+     "Issue resolution time",
+     "Post-service CSAT",
+     "Booking cancellation rate"
+    ]
+   },
+   {
+    "intervention": null,
+    "outcome": null,
+    "metrics": []
+   },
+   {
+    "intervention": null,
+    "outcome": null,
+    "metrics": []
+   }
+  ]
+ },
+ "quality": {
+  "result_table": {
+   "columns": [
+    "Result",
+    "Reviews",
+    "Share of processed",
+    "What it means"
+   ],
+   "rows": [
+    [
+     "Classified",
+     "3,031",
+     "35.7%",
+     "The rules assigned at least one pain point and cite the exact wording that matched."
+    ],
+    [
+     "Ambiguous",
+     "330",
+     "3.9%",
+     "Rule evidence was contradictory, conditional or too generic, so no pain point was assigned."
+    ],
+    [
+     "No matching rule",
+     "5,133",
+     "60.4%",
+     "No rule found usable evidence. Many of these reviews are positive or off-topic; some hold complaints the rules don't recognise. They are not placed in any pain point."
+    ],
+    [
+     "Failed",
+     "0",
+     "0.0%",
+     "The rule engine could not evaluate the review, so it has no result."
+    ]
+   ]
+  },
+  "reviewed_assignments": {
+   "applied": 728,
+   "excerpts_verified_in_masked_text": 810,
+   "kept_in_human_review_queue": 79,
+   "ignored_because_the_rules_now_resolve_them": 0,
+   "records_in_file": 807
+  },
+  "run_rows": [
+   [
+    "State",
+    "Processing complete"
+   ],
+   [
+    "Eligible",
+    "8,494"
+   ],
+   [
+    "Processed",
+    "8,494"
+   ],
+   [
+    "In more than one pain point",
+    "1,193"
+   ],
+   [
+    "Reviews sharing the same text with another",
+    "1,719"
+   ],
+   [
+    "Rule version",
+    "1.2.0 (6084a005432a)"
+   ],
+   [
+    "External API calls",
+    "0"
+   ],
+   [
+    "Last update (UTC)",
+    "2026-12-02T12:48:30+00:00"
+   ]
+  ],
+  "audit_passed": true,
+  "human_review_queue": {
+   "records": 79,
+   "by_reason": {
+    "unclear": 18,
+    "rating contradicts text": 16,
+    "unclear meaning": 14,
+    "unreadable text": 10,
+    "sensitive": 6,
+    "no feedback stated": 5,
+    "a name only": 2,
+    "mixed": 2,
+    "a name and place only": 1,
+    "emoji only": 1,
+    "language barrier with professionals": 1,
+    "power bank complaint": 1,
+    "unclear which product or service is meant": 1,
+    "unclear who is writing and what happened": 1
+   }
+  },
+  "unresolved_by_rating": {
+   "columns": [
+    "Star rating",
+    "No matching rule",
+    "Ambiguous"
+   ],
+   "rows": [
+    [
+     "1-2 stars",
+     493,
+     289
+    ],
+    [
+     "3 stars",
+     99,
+     14
+    ],
+    [
+     "4-5 stars",
+     4540,
+     27
+    ],
+    [
+     "No rating",
+     1,
+     0
+    ]
+   ]
+  },
+  "unresolved_reasons": {
+   "columns": [
+    "Result",
+    "Reason",
+    "Reviews",
+    "Reviews with this result"
+   ],
+   "rows": [
+    [
+     "No matching rule",
+     "no rule matched",
+     5056,
+     5133
+    ],
+    [
+     "No matching rule",
+     "empty text",
+     34,
+     5133
+    ],
+    [
+     "No matching rule",
+     "script not covered by rules",
+     25,
+     5133
+    ],
+    [
+     "No matching rule",
+     "negated",
+     16,
+     5133
+    ],
+    [
+     "No matching rule",
+     "other provider",
+     2,
+     5133
+    ],
+    [
+     "Ambiguous",
+     "generic complaint only",
+     304,
+     330
+    ],
+    [
+     "Ambiguous",
+     "contradictory evidence",
+     20,
+     330
+    ],
+    [
+     "Ambiguous",
+     "hypothetical statement",
+     10,
+     330
+    ],
+    [
+     "Ambiguous",
+     "negated",
+     4,
+     330
+    ]
+   ]
+  },
+  "reason_mentions": 5834,
+  "golden": {
+   "labelled_records": 33,
+   "codebook_fields": 15,
+   "usable_records": 32,
+   "why_not_an_evaluation": [
+    "Used in development: the rules were written with these reviews in view, and some patterns copy their wording.",
+    "Different task: repeat_barrier records barriers to rebooking, not pain points; the mapping to the six categories is an approximation.",
+    "Too small: 32 records, 15 with any barrier.",
+    "Most agreement comes from records without a barrier, where finding nothing counts as agreement."
+   ],
+   "development_check": {
+    "eligible_record_count": 32,
+    "same_categories": 24,
+    "different_categories": 8,
+    "independent_validation": false,
+    "supports_performance_claims": false,
+    "label_field": "repeat_barrier",
+    "records_with_a_mapped_barrier": 15,
+    "records_without_a_barrier": 17
+   },
+   "adjudication": {
+    "records": 33,
+    "fields": 15,
+    "by_source": {
+     "same": 365,
+     "human": 108,
+     "prediction_missing": 15,
+     "prediction": 7
+    },
+    "prediction_kept_in_fields": [
+     "expected_outcome",
+     "journey_stage",
+     "unmet_need"
+    ]
+   },
+   "retired_ai": {
+    "predictions_run": "live_8fcf987ef80d9f07",
+    "labelled": 32,
+    "eligible": 32,
+    "field_disagreements": 91,
+    "consistent": true
+   }
+  },
+  "approach_rows": [
+   [
+    "Local rule-based (used for every result)",
+    "Processing complete",
+    "8,494 of 8,494 eligible reviews processed; 0 external API calls",
+    "data/processed/classification_rule_based/"
+   ],
+   [
+    "API-based (LLM) classification",
+    "Not run over the agreed scope; retired",
+    "Code kept in pipeline/ and locked. Earlier partial attempts, history only: full_corpus_classification: 19 of 10,965 · full_corpus_classification_inwindow_20261128: 10 of 25; golden set 32 of 32. No API result is used anywhere on this dashboard.",
+    "data/processed/full_corpus_classification*/ · data/evaluation/ai_*"
+   ]
+  ]
+ },
+ "how": {
+  "steps": [
+   [
+    "01",
+    "Prepare",
+    "Raw feedback files become 11,247 masked records with stable Evidence IDs."
+   ],
+   [
+    "02",
+    "Scope",
+    "A privacy check, the window 2026-08-01 to 2026-11-28 and the golden-set withholding leave 8,494 eligible reviews."
+   ],
+   [
+    "03",
+    "Classify",
+    "Fixed local rules process every eligible review (8,494). No AI model, no API, no key."
+   ],
+   [
+    "04",
+    "Review & audit",
+    "Reviews the rules left unresolved carry Claude-reviewed assignments with exact excerpts (not human-validated) or stay in a human review queue. An independent script recomputes every count; it checks consistency, not accuracy."
+   ],
+   [
+    "05",
+    "Hypothesise",
+    "Each pain point becomes an opportunity hypothesis with its evidence; nothing is scored or ranked. Every quote traces to an Evidence ID and a rule."
+   ]
+  ],
+  "artifacts": [
+   [
+    "classification_rules.yaml",
+    "8 service pain points + 1 company-policy category",
+    "The rules"
+   ],
+   [
+    "classification_reviewed_assignments.csv",
+    "807 records",
+    "Claude-reviewed decisions with exact excerpts (not human-validated); includes the human review queue"
+   ],
+   [
+    "classification_rule_based/full_corpus_classifications.jsonl",
+    "8,494 rows",
+    "One result per processed review, with evidence"
+   ],
+   [
+    "classification_rule_based/full_corpus_classification_checkpoint.json",
+    "Processing complete",
+    "Run summary; source of the headline counts"
+   ],
+   [
+    "prepared_evidence.jsonl + supplement folders",
+    "11,247 prepared records",
+    "Masked input"
+   ],
+   [
+    "golden_set_human_labels.csv",
+    "33 records",
+    "Development check only; withheld from the run"
+   ],
+   [
+    "rule_based/rule_golden_metrics.json",
+    "Agreement counts",
+    "Development check, not an evaluation"
+   ],
+   [
+    "data/export/customer_themes.json",
+    "6 keyword themes",
+    "Historical exploratory keyword analysis (26 Nov 2026): different scope and method; not current findings"
+   ],
+   [
+    "data/export/product_opportunities.json",
+    "6 areas",
+    "Opportunity names and hypotheses only; its keyword counts and ranks are not used"
+   ]
+  ]
+ }
+}

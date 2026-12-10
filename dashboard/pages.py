@@ -407,6 +407,24 @@ def render_overview(data: DashboardData) -> None:
         )
 
 
+RULE_COUNT_COLUMNS = ["Rule ID", "What it finds", "Reviews"]
+
+
+def category_rule_counts(data: DashboardData) -> list[dict[str, Any]]:
+    """For each category of the rules file: its rule-based count, its Claude-reviewed count and the reviews each supporting rule found."""
+    result = []
+    for category, item in data.rule_categories.items():
+        counts = (data.rule_checkpoint.get("per_category") or {}).get(category, {})
+        reviewed = sum(category in (row.get("reviewed_categories") or ()) for row in data.rule_rows)
+        rule_counts = Counter(
+            e["rule_id"] for row in data.rule_rows if category in (row.get("categories") or ())
+            for e in {e["rule_id"]: e for e in row.get("evidence") or () if e.get("category") == category and e.get("outcome") == "supports"}.values()
+        )
+        result.append({"key": category, "name": item["name"], "classified": int(counts.get("classified") or 0), "reviewed": reviewed,
+                       "rules": [[k, data.rule_descriptions.get(k, "Not in the current rules"), v] for k, v in sorted(rule_counts.items())]})
+    return result
+
+
 def render_pain_points(data: DashboardData) -> None:
     ui.page_title(
         "Customer pain points",
@@ -429,19 +447,12 @@ def render_pain_points(data: DashboardData) -> None:
             "the rules find some topics more easily than others, and their error rates are unknown."
         )
         st.markdown("#### Which rules found each category")
-        for category, item in data.rule_categories.items():
-            counts = (data.rule_checkpoint.get("per_category") or {}).get(category, {})
-            reviewed = sum(category in (row.get("reviewed_categories") or ()) for row in data.rule_rows)
-            with st.expander(f"{item['name']} — {int(counts.get('classified') or 0):,} rule-based; separately {reviewed:,} Claude-reviewed"):
+        for item in category_rule_counts(data):
+            with st.expander(f"{item['name']} — {item['classified']:,} rule-based; separately {item['reviewed']:,} Claude-reviewed"):
                 st.caption("Which rules found these reviews. Error rate unknown.")
-                rule_counts = Counter(
-                    e["rule_id"] for row in data.rule_rows if category in (row.get("categories") or ())
-                    for e in {e["rule_id"]: e for e in row.get("evidence") or () if e.get("category") == category and e.get("outcome") == "supports"}.values()
-                )
-                if rule_counts:
-                    st.dataframe(pd.DataFrame([[k, data.rule_descriptions.get(k, "Not in the current rules"), v] for k, v in sorted(rule_counts.items())],
-                                              columns=["Rule ID", "What it finds", "Reviews"]), width="stretch", hide_index=True)
-                _rule_example_cards(data, category)
+                if item["rules"]:
+                    st.dataframe(pd.DataFrame(item["rules"], columns=RULE_COUNT_COLUMNS), width="stretch", hide_index=True)
+                _rule_example_cards(data, item["key"])
         st.caption("Examples are the first matching reviews in Evidence ID order, from the privacy-safe set; they are not picked for effect.")
         st.markdown("#### Evidence inspection")
         _evidence_inspection(data)
@@ -632,21 +643,9 @@ def render_opportunities(data: DashboardData) -> None:
         return
     if not _rule_status_note(data):
         return
-    indicator = opportunity_scores(data)
     per = data.rule_checkpoint.get("per_category") or {}
     areas = {o.get("theme_id"): o for o in data.opportunities}
-    rows = []
-    for category in service_categories(data):  # fixed order of the rules file, not an order of importance; company policy is not a service pain point
-        item, theme = indicator[category], (per.get(category) or {}).get("theme_id")
-        rows.append({
-            "Opportunity area": (areas.get(theme) or {}).get("opportunity_name", data.rule_categories[category]["name"]),
-            "Pain point": data.rule_categories[category]["name"],
-            "Status": "Hypothesis — not validated",
-            "Reviews classified": item["matched"],
-            "Rated 1-2 stars": f"{item['low_rated']:,} of {item['rated']:,}",
-            "Evidence indicator": item["score"],
-            "Channels": item["sources"],
-        })
+    rows = opportunity_rows(data)
     st.markdown("#### Opportunity hypotheses and their evidence")
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     st.caption(
@@ -661,23 +660,9 @@ def render_opportunities(data: DashboardData) -> None:
         "belong to the historical keyword analysis and are neither shown nor used here."
     )
     st.markdown("#### What the evidence indicator is, and is not")
-    st.markdown(
-        f"**Evidence indicator = 100 × ({OPPORTUNITY_SCORE_WEIGHTS['reach_index']} × reach + {OPPORTUNITY_SCORE_WEIGHTS['low_rating_share']} × low-rating share)**, "
-        "from 0 to 100.\n\n"
-        "- **Reach**: reviews classified in this pain point, divided by the reviews classified in the largest pain point.\n"
-        "- **Low-rating share**: of those reviews with a star rating, the share rated 1 or 2 stars (the reviewer's own rating, not a severity measure).\n"
-        "- It summarises how much unvalidated review evidence an area has. It is **not** a validated opportunity score, a priority or an impact "
-        "estimate, and it is not used to order the areas."
-    )
+    st.markdown(EVIDENCE_INDICATOR_TEXT)
     st.markdown("#### Evidence still needed before scoring or ranking")
-    st.markdown(
-        "1. **Accuracy of the rule labels**: a fresh random sample of processed reviews, labelled independently, to measure how often each pain point is right "
-        "and how many complaints the rules miss.\n"
-        "2. **Link to repeat booking**: Urban Company's own booking data (first booking, next booking within 90 days) for customers who report each problem. "
-        "Public reviews cannot provide it.\n"
-        "3. **Severity, feasibility and effort**: product and operations assessment of each intervention.\n\n"
-        "Until then, the evidence indicator can only suggest which hypotheses to validate first."
-    )
+    st.markdown(EVIDENCE_NEEDED_TEXT)
     st.markdown("#### Opportunity areas")
     for category, row in zip(service_categories(data), rows):
         area = areas.get((per.get(category) or {}).get("theme_id")) or {}
@@ -688,6 +673,44 @@ def render_opportunities(data: DashboardData) -> None:
                 st.markdown(f"**Metrics to consider:** {', '.join(area.get('relevant_success_metrics') or []) or '-'}")
             st.markdown("**Evidence (rule matches):**")
             _rule_example_cards(data, category, limit=2)
+
+
+EVIDENCE_INDICATOR_TEXT = (
+    f"**Evidence indicator = 100 × ({OPPORTUNITY_SCORE_WEIGHTS['reach_index']} × reach + {OPPORTUNITY_SCORE_WEIGHTS['low_rating_share']} × low-rating share)**, "
+    "from 0 to 100.\n\n"
+    "- **Reach**: reviews classified in this pain point, divided by the reviews classified in the largest pain point.\n"
+    "- **Low-rating share**: of those reviews with a star rating, the share rated 1 or 2 stars (the reviewer's own rating, not a severity measure).\n"
+    "- It summarises how much unvalidated review evidence an area has. It is **not** a validated opportunity score, a priority or an impact "
+    "estimate, and it is not used to order the areas."
+)
+EVIDENCE_NEEDED_TEXT = (
+    "1. **Accuracy of the rule labels**: a fresh random sample of processed reviews, labelled independently, to measure how often each pain point is right "
+    "and how many complaints the rules miss.\n"
+    "2. **Link to repeat booking**: Urban Company's own booking data (first booking, next booking within 90 days) for customers who report each problem. "
+    "Public reviews cannot provide it.\n"
+    "3. **Severity, feasibility and effort**: product and operations assessment of each intervention.\n\n"
+    "Until then, the evidence indicator can only suggest which hypotheses to validate first."
+)
+
+
+def opportunity_rows(data: DashboardData) -> list[dict[str, Any]]:
+    """One row per service pain point, in the fixed order of the rules file (not an order of importance)."""
+    indicator = opportunity_scores(data)
+    per = data.rule_checkpoint.get("per_category") or {}
+    areas = {o.get("theme_id"): o for o in data.opportunities}
+    rows = []
+    for category in service_categories(data):  # company policy is not a service pain point
+        item, theme = indicator[category], (per.get(category) or {}).get("theme_id")
+        rows.append({
+            "Opportunity area": (areas.get(theme) or {}).get("opportunity_name", data.rule_categories[category]["name"]),
+            "Pain point": data.rule_categories[category]["name"],
+            "Status": "Hypothesis — not validated",
+            "Reviews classified": item["matched"],
+            "Rated 1-2 stars": f"{item['low_rated']:,} of {item['rated']:,}",
+            "Evidence indicator": item["score"],
+            "Channels": item["sources"],
+        })
+    return rows
 
 
 def render_ask(data: DashboardData) -> None:
@@ -947,14 +970,7 @@ def render_how(data: DashboardData) -> None:
     if _without_local_data():
         return
     st.markdown("#### Pipeline")
-    steps = [
-        ("01", "Prepare", f"Raw feedback files become {_count(data, 'prepared_record_count'):,} masked records with stable Evidence IDs."),
-        ("02", "Scope", f"A privacy check, the window {_window(data)} and the golden-set withholding leave {_count(data, 'eligible_record_count'):,} eligible reviews."),
-        ("03", "Classify", f"Fixed local rules process every eligible review ({_count(data, 'successfully_processed_count'):,}). No AI model, no API, no key."),
-        ("04", "Review & audit", "Reviews the rules left unresolved carry Claude-reviewed assignments with exact excerpts (not human-validated) "
-                                 "or stay in a human review queue. An independent script recomputes every count; it checks consistency, not accuracy."),
-        ("05", "Hypothesise", "Each pain point becomes an opportunity hypothesis with its evidence; nothing is scored or ranked. Every quote traces to an Evidence ID and a rule."),
-    ]
+    steps = how_steps(data)
     cols = st.columns(len(steps))
     for col, (number, title, detail) in zip(cols, steps):
         with col:
@@ -967,30 +983,44 @@ def render_how(data: DashboardData) -> None:
     st.dataframe(pd.DataFrame(_approach_rows(data), columns=["Approach", "Status", "What exists", "Folder"]), width="stretch", hide_index=True)
 
     st.markdown("#### Connected artifacts")
-    st.dataframe(
-        pd.DataFrame(
-            [
-                ["classification_rules.yaml", f"{len(service_categories(data))} service pain points + {len(non_service_categories(data))} company-policy category", "The rules"],
-                ["classification_reviewed_assignments.csv", f"{int((data.rule_checkpoint.get('reviewed_assignments') or {}).get('records_in_file') or 0):,} records", "Claude-reviewed decisions with exact excerpts (not human-validated); includes the human review queue"],
-                ["classification_rule_based/full_corpus_classifications.jsonl", f"{len(data.rule_rows):,} rows", "One result per processed review, with evidence"],
-                ["classification_rule_based/full_corpus_classification_checkpoint.json", data.rule_status.get("label", "Unknown"), "Run summary; source of the headline counts"],
-                ["prepared_evidence.jsonl + supplement folders", f"{_count(data, 'prepared_record_count'):,} prepared records", "Masked input"],
-                ["golden_set_human_labels.csv", f"{len(data.labels)} records", "Development check only; withheld from the run"],
-                ["rule_based/rule_golden_metrics.json", "Agreement counts", "Development check, not an evaluation"],
-                ["data/export/customer_themes.json", f"{len(data.themes)} keyword themes", "Historical exploratory keyword analysis (26 Nov 2026): different scope and method; not current findings"],
-                ["data/export/product_opportunities.json", f"{len(data.opportunities)} areas", "Opportunity names and hypotheses only; its keyword counts and ranks are not used"],
-            ],
-            columns=["Artifact", "Observed content", "Role"],
-        ),
-        width="stretch", hide_index=True,
-    )
+    st.dataframe(pd.DataFrame(artifact_rows(data), columns=["Artifact", "Observed content", "Role"]), width="stretch", hide_index=True)
     st.markdown("#### Limitations")
-    for limitation in [
-        "Public reviews over-represent vocal customers and complaints; they are not a random sample, and they cannot give an actual 90-day repeat-booking rate.",
-        "A negative review is not proof of non-return; positive sentiment is not proof of repeat booking.",
-        "Rule-based labels are predictions with unknown accuracy. Rules miss unusual wording, sarcasm and most non-English text, and can match out of context.",
-        "Some reviews are by employees or about other topics; the rules don't separate them from customer complaints.",
-        "Opportunity areas are hypotheses. Their evidence indicator uses only unvalidated rule matches and star ratings; severity, repeat-booking impact and feasibility are not measured.",
-        "No page calls an AI model or an external API.",
-    ]:
+    for limitation in LIMITATIONS:
         st.markdown(f"- {limitation}")
+
+
+LIMITATIONS = [
+    "Public reviews over-represent vocal customers and complaints; they are not a random sample, and they cannot give an actual 90-day repeat-booking rate.",
+    "A negative review is not proof of non-return; positive sentiment is not proof of repeat booking.",
+    "Rule-based labels are predictions with unknown accuracy. Rules miss unusual wording, sarcasm and most non-English text, and can match out of context.",
+    "Some reviews are by employees or about other topics; the rules don't separate them from customer complaints.",
+    "Opportunity areas are hypotheses. Their evidence indicator uses only unvalidated rule matches and star ratings; severity, repeat-booking impact and feasibility are not measured.",
+    "No page calls an AI model or an external API.",
+]
+
+
+def how_steps(data: DashboardData) -> list[tuple[str, str, str]]:
+    """The five pipeline steps with their counts from the stored run."""
+    return [
+        ("01", "Prepare", f"Raw feedback files become {_count(data, 'prepared_record_count'):,} masked records with stable Evidence IDs."),
+        ("02", "Scope", f"A privacy check, the window {_window(data)} and the golden-set withholding leave {_count(data, 'eligible_record_count'):,} eligible reviews."),
+        ("03", "Classify", f"Fixed local rules process every eligible review ({_count(data, 'successfully_processed_count'):,}). No AI model, no API, no key."),
+        ("04", "Review & audit", "Reviews the rules left unresolved carry Claude-reviewed assignments with exact excerpts (not human-validated) "
+                                 "or stay in a human review queue. An independent script recomputes every count; it checks consistency, not accuracy."),
+        ("05", "Hypothesise", "Each pain point becomes an opportunity hypothesis with its evidence; nothing is scored or ranked. Every quote traces to an Evidence ID and a rule."),
+    ]
+
+
+def artifact_rows(data: DashboardData) -> list[list[str]]:
+    """The stored artifacts the dashboard reads, with what each holds."""
+    return [
+        ["classification_rules.yaml", f"{len(service_categories(data))} service pain points + {len(non_service_categories(data))} company-policy category", "The rules"],
+        ["classification_reviewed_assignments.csv", f"{int((data.rule_checkpoint.get('reviewed_assignments') or {}).get('records_in_file') or 0):,} records", "Claude-reviewed decisions with exact excerpts (not human-validated); includes the human review queue"],
+        ["classification_rule_based/full_corpus_classifications.jsonl", f"{len(data.rule_rows):,} rows", "One result per processed review, with evidence"],
+        ["classification_rule_based/full_corpus_classification_checkpoint.json", data.rule_status.get("label", "Unknown"), "Run summary; source of the headline counts"],
+        ["prepared_evidence.jsonl + supplement folders", f"{_count(data, 'prepared_record_count'):,} prepared records", "Masked input"],
+        ["golden_set_human_labels.csv", f"{len(data.labels)} records", "Development check only; withheld from the run"],
+        ["rule_based/rule_golden_metrics.json", "Agreement counts", "Development check, not an evaluation"],
+        ["data/export/customer_themes.json", f"{len(data.themes)} keyword themes", "Historical exploratory keyword analysis (26 Nov 2026): different scope and method; not current findings"],
+        ["data/export/product_opportunities.json", f"{len(data.opportunities)} areas", "Opportunity names and hypotheses only; its keyword counts and ranks are not used"],
+    ]

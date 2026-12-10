@@ -29,9 +29,9 @@ customers discover and compare suitable full home cleaning service options.
 ## Dashboard Preview
 
 Screenshots of the read-only Streamlit research dashboard (`app.py`), taken from a local run with the private data present. A clean
-clone of this repository has no customer data, so there the dashboard shows a "Local data not available" notice instead of these
-numbers (see *Data not included in this repository*). The dashboard displays stored research results only: it does not book,
-take payments or show real-time availability.
+clone of this repository has no customer data, so there the dashboard runs in its **public mode**: the same nine pages with the
+aggregate results of the stored run and no review text (see *Public deployment*). The dashboard displays stored research results
+only: it does not book, take payments or show real-time availability.
 
 ### Key Findings: overview
 
@@ -86,22 +86,26 @@ artefacts, not reusable inputs:
 | `deliverables/` | Draft dataset exports containing verbatim review text |
 | `backups/`, `patches/`, `scratch/`, `logs/` | Local history, ad-hoc scripts and run logs |
 
-No substitute or synthetic dataset is provided, so the published code cannot reproduce the results on its own.
+No substitute or synthetic dataset is provided, so the published code cannot reproduce the results on its own. What is published is
+an aggregate summary of the stored results, `public_data/dashboard_snapshot.json` (counts and summaries only; no review text, excerpt,
+Evidence ID, per-review row or golden-set record), which the dashboard's public mode reads.
 
 **Code not included:** the retired LLM provider clients, runners, run safeguards and recovery tools, their settings and their
 tests are kept locally for history and are not part of this repository (see *Retired LLM paths*). The completed rule-based pipeline
 and the dashboard do not use them.
 
-**Runs from a clean clone:** installing the requirements, the compile check, and the offline test suite. Tests that need private
+**Runs from a clean clone:** installing the requirements, the compile check, the offline test suite, and the dashboard in its public
+mode (aggregate results only). Tests that need private
 data are **skipped**, and each skip names the missing file (for example
 `needs private local data not included in the public repository: data/evaluation/golden_set_human_labels.csv`). The rule engine,
 the privacy and preparation logic and the prefilter are tested on made-up texts and run everywhere.
 
 **Needs the local data (does not run from a clean clone):** the corpus classification and audit (`pipeline.run_rule_classification`,
 `pipeline.audit_rule_outputs`), the golden-set development check (`pipeline.evaluate_rules`), discovery answers
-(`pipeline.discovery_questions`), input rebuilding, and every result in the dashboard. Without the data these commands stop with a
-message that names the missing private file, and the dashboard opens with a "Local data not available" notice and shows no results;
-it never displays substitute numbers.
+(`pipeline.discovery_questions`), input rebuilding, rebuilding the public snapshot, and the dashboard's review-level views (review
+text, excerpts, Evidence IDs, golden-set records). Without the data these commands stop with a message that names the missing private
+file, and the dashboard opens in its public mode: aggregate results from the snapshot, with the review-level views marked as
+restricted. It never displays substitute numbers.
 
 ## Quick start (offline)
 
@@ -138,6 +142,51 @@ python -m venv .venv
 `Run-UrbanCompanyAI.ps1` runs steps 2, 4 (tests) and 3. Add `--check` to the first or last command of step 2 to write nothing. The
 dashboard opens at `http://localhost:8501` with nine pages; add `--server.port 8510` if the port is busy.
 No `.env` file is needed.
+
+## Public deployment (Streamlit Community Cloud)
+
+The dashboard has two modes and the same nine pages in both. `app.py` chooses the mode itself:
+
+| Mode | When | Reads | Shows |
+|---|---|---|---|
+| **Local** | the private data is present | the stored run under `data/` and the private files | everything, including masked review text and excerpts |
+| **Public** | the private data is absent (a clean clone, Streamlit Community Cloud) | `public_data/dashboard_snapshot.json` and `classification_rules.yaml` | aggregate results only |
+
+Set `UC_DASHBOARD_MODE=public` (or `local`) to force a mode, for example to preview the public mode on a local copy. No secret, API
+key or `.env` file is needed in either mode, and no page calls a model or an external API.
+
+**What the public mode shows.** Key Findings, Pain Points, Discovery Questions, Customer Segments, Opportunity Areas, Quality &
+Evaluation and How It Works show the same counts, tables and caveats as the local copy: scope and source coverage, prepared, eligible
+and excluded record counts, the rule-based classification counts, category assignments and the rules that found them, the eight
+discovery answers (findings as counts), the opportunity hypotheses with their evidence counts, the golden-set development check
+(agreement counts, not accuracy), the integrity audit, and the Claude-collected records' contribution.
+
+**What it leaves out.** Review text, masked or not; excerpts and quotes; Evidence IDs and per-review rows; golden-set records and
+their labels; the wording of human-review-queue reasons (grouped instead, because the wording can quote a review). Masking alone does
+not make a review safe to publish. Where a page depends on review text, it says so: **Ask the Engine** runs the same local rule
+classifier on text the visitor types (not stored), and **Evidence Explorer** shows the rule catalogue and the classifier's results on
+six sentences that are labelled as synthetic and are never presented as customer feedback or research evidence.
+
+**The snapshot.** `public_data/dashboard_snapshot.json` is written from a local copy that has the private data, with the
+dashboard's own functions on the stored run, so its numbers equal the local dashboard's. Nothing is recalculated in a different way.
+The command refuses to write if the privacy check fails: no forbidden field (text, excerpt, Evidence ID…), no Evidence ID pattern, no
+detectable personal information, and no run of 8 consecutive words shared with any review text.
+
+```powershell
+.\.venv\Scripts\python.exe -m dashboard.public_snapshot            # rebuild after the stored run changes (needs the local data)
+.\.venv\Scripts\python.exe -m dashboard.public_snapshot --check    # compare with the stored run; writes nothing
+$env:UC_DASHBOARD_MODE = "public"; .\.venv\Scripts\python.exe -m streamlit run app.py   # preview the public mode locally
+```
+
+**Deploy on Streamlit Community Cloud** (from the public GitHub repository; nothing private is uploaded):
+
+1. Commit and push `public_data/dashboard_snapshot.json` together with the code.
+2. On share.streamlit.io choose *Create app*, then this repository, branch `main` and main file path `app.py`.
+3. Under *Advanced settings*, choose the Python version. The project is tested with **Python 3.14.7** and the versions pinned in
+   `requirements.txt`; if 3.14 is not offered, choose the newest version available and check that the installation succeeds.
+4. Leave *Secrets* empty and deploy. Community Cloud installs `requirements.txt` from the repository root.
+
+No `.streamlit/config.toml` is needed.
 
 ## How the classification works
 
@@ -369,7 +418,9 @@ These commands need the local raw data and network access for collection; they d
 ## Repository map
 **In this repository:** `pipeline/` the pipeline · `dashboard/` and `app.py` the dashboard · `tests/` offline tests (`tests/local_data.py`
 marks the ones that need private data) · `classification_rules.yaml` the rules · `codebook.yaml` the human label definitions ·
-`config.yaml` run settings of the rule-based pipeline (with the lock that refuses the retired LLM commands) · `docs/` documentation · `run_final_text_analysis.py` the
+`config.yaml` run settings of the rule-based pipeline (with the lock that refuses the retired LLM commands) · `public_data/` the aggregate
+snapshot read by the dashboard's public mode (`dashboard/public_snapshot.py` writes it, `dashboard/public_pages.py` shows it) ·
+`docs/` documentation · `run_final_text_analysis.py` the
 historical keyword export · `Run-UrbanCompanyAI.ps1` local run script (needs the local data).
 
 **Local only, not in this repository** (git-ignored): `data/`, `deliverables/`, `withheld_evidence_ids.yaml`,

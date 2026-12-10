@@ -1,13 +1,21 @@
-"""Urban Company AI Discovery Engine Streamlit entrypoint."""
+"""Urban Company AI Discovery Engine Streamlit entrypoint.
+
+Two modes, same nine pages:
+- local: the full private research data is present; every page reads the stored run (unchanged behaviour).
+- public: the private data is absent (the public repository, Streamlit Community Cloud); the pages read the aggregate
+  file public_data/dashboard_snapshot.json and show no customer review text.
+UC_DASHBOARD_MODE=public or =local forces a mode; by default the mode follows whether the private data is present.
+"""
 
 from __future__ import annotations
 
+import os
 from functools import partial
 
 import streamlit as st
 
 from dashboard import pages, ui
-from dashboard.data import load_dashboard_data
+from dashboard.data import load_dashboard_data, missing_local_data
 
 
 st.set_page_config(
@@ -18,7 +26,20 @@ st.set_page_config(
 )
 
 
+def dashboard_mode() -> str:
+    """'public' or 'local'."""
+    forced = os.environ.get("UC_DASHBOARD_MODE", "").strip().lower()
+    if forced in ("public", "local"):
+        return forced
+    return "public" if missing_local_data() else "local"
+
+
 def main() -> None:
+    if dashboard_mode() == "public":
+        from dashboard import public_pages
+
+        public_pages.run()
+        return
     data = load_dashboard_data()
     ui.inject_css()
     ui.status_warnings(data)
