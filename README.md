@@ -26,6 +26,50 @@ customers discover and compare suitable full home cleaning service options.
 - The research evidence behind it is exploratory (see *Latest results* and the limits stated there); it is not validated customer
   prevalence or causal evidence.
 
+## Dashboard Preview
+
+Screenshots of the read-only Streamlit research dashboard (`app.py`), taken from a local run with the private data present. A clean
+clone of this repository has no customer data, so there the dashboard shows a "Local data not available" notice instead of these
+numbers (see *Data not included in this repository*). The dashboard displays stored research results only: it does not book,
+take payments or show real-time availability.
+
+### Key Findings: overview
+
+![Key Findings page: scope banner and the rule-based classification overview](docs/images/dashboard-overview.png)
+
+*The scope banner and the rule-based classification overview: 8,494 in-scope reviews, of which 3,031 classified, 330 ambiguous and
+5,133 unmatched by the local rules. The banner states that accuracy is not validated, that Claude-reviewed assignments are not
+human-validated, and that 79 reviews remain in the human review queue.*
+
+### Pain Points
+
+![Pain Points page: rule-based assignments per service pain point](docs/images/pain-points.png)
+
+*Rule-based assignments for each of the eight service pain-point categories (Company Policy is reported separately). Claude-reviewed
+labels are excluded from the chart. The counts are rule-based predictions, not validated customer prevalence, and show no cause.*
+
+### Discovery Questions
+
+![Discovery Questions page: corpus used for the answers and its source breakdown](docs/images/discovery-questions.png)
+
+*The corpus behind the discovery answers: 8,415 of the 8,494 processed reviews are used (the 79 in the human review queue are set
+aside), with the breakdown by source and dataset. The answers are exploratory and do not show whether a customer actually booked
+again.*
+
+### Opportunity Areas
+
+![Opportunity Areas page: one opportunity hypothesis per pain point with its evidence counts](docs/images/opportunity-areas.png)
+
+*One product opportunity hypothesis per pain point, each marked "Hypothesis — not validated", with its rule-based review count and
+how many of those reviews were rated 1–2 stars. No area is scored or ranked; they are listed in the fixed order of the rules file.*
+
+### How It Works
+
+![How It Works page: the five pipeline steps](docs/images/how-it-works.png)
+
+*The five pipeline steps: prepare, scope, classify with fixed local rules (no AI model or API), review and audit, and hypothesise.
+The page also states what the counts cannot show.*
+
 ## Data not included in this repository
 
 The following are excluded by `.gitignore` for privacy (customer text, reviewer metadata) and because they are local research
