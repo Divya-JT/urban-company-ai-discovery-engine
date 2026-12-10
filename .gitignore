@@ -1,0 +1,118 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Existing and future Python environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+# Local tooling and operating-system files
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+
+# Private source and derived research data
+data/raw/customer_feedback/**
+data/raw/company_reports/**
+data/processed/**
+data/evaluation/**
+
+# Local logs and temporary exports
+*.log
+*.tmp
+
+# All local research data and exports (the whole folder, including any future subfolder)
+data/
+data/raw/
+data/processed/
+data/evaluation/
+data/export/
+
+# Local project folders
+backups/
+logs/
+scratch/
+patches/
+
+# Sensitive and generated files
+classification_reviewed_assignments.csv
+withheld_evidence_ids.yaml
+*.zip
+
+# Customer feedback deliverables
+deliverables/
+
+# Old LLM client backups
+pipeline/*.bak
+pipeline/*backup*.py
+pipeline/*before*.py
+
+# Accidental temporary root files
+)
+nul
+tat().st_mtime,
+
+# Historical notes and legacy scripts kept locally only (obsolete recovery and run instructions)
+/README.txt
+/README_FIRST.txt
+/PATCH_NOTES_GROQ_GPT_OSS_400_FIX.md
+/PATCH_NOTES_NOT_ATTEMPTED_ACCOUNTING.md
+/PROJECT_PROGRESS.md
+/Run-UrbanCompanyAI-LegacyLLM.ps1
+
+# Superseded Stage 1 scaffold page, kept locally for history (the dashboard is app.py)
+/app/
+
+# Retired LLM paths (Groq, Anthropic, OpenAI Batch, Gemini): provider clients, runners, run safeguards,
+# their settings and their tests are kept locally for history and excluded from the public repository.
+# The completed rule-based pipeline and the dashboard do not need any of them.
+/config_legacy_llm.yaml
+/requirements-legacy-llm.txt
+/.env.example
+/pipeline/llm_client.py
+/pipeline/provider_runtime.py
+/pipeline/project_spending_guard.py
+/pipeline/audit_project_spend.py
+/pipeline/reconcile_unknown_spend.py
+/pipeline/recover_interrupted_request.py
+/pipeline/reconcile_scope.py
+/pipeline/run_full_corpus_classification.py
+/pipeline/run_golden_set_evaluation.py
+/pipeline/run_openai_batch.py
+/pipeline/openai_batch_config.py
+/pipeline/openai_batch_io.py
+/pipeline/openai_batch_pilot.py
+/pipeline/check_live_readiness.py
+/pipeline/check_openai_batch_readiness.py
+/pipeline/run_analysis.py
+/pipeline/themes.py
+/pipeline/opportunities.py
+/tests/anthropic_fakes.py
+/tests/test_anthropic_provider.py
+/tests/test_full_corpus_runner_resilience.py
+/tests/test_golden_set_exclusion.py
+/tests/test_golden_set_provider_failures.py
+/tests/test_groq_provider.py
+/tests/test_groq_reasoning_json_compat.py
+/tests/test_limits_effort_and_attempt_charging.py
+/tests/test_openai_batch.py
+/tests/test_project_spending_guard.py
+/tests/test_reconcile_unknown_spend_cli.py
+/tests/test_resume_recovery_and_total_cap.py
+/tests/test_runner_scope_and_cap.py
+/tests/test_retired_llm_local.py
+
+# Local-only project log (kept locally, not published)
+docs/AI_Evidence_Log.md

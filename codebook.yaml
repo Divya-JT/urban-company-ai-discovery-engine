@@ -1,0 +1,239 @@
+version: "0.1"
+status: draft
+purpose: >-
+  Fixed classification dimensions for evidence-backed research into behaviours,
+  needs, barriers, and explicit repeat-booking evidence related to Urban Company.
+
+global_rules:
+  - Classify only what the source text states or directly supports.
+  - Use unknown when the source does not provide enough evidence.
+  - Negative sentiment does not prove non-return.
+  - Positive sentiment does not prove repeat booking.
+  - A complaint does not establish a causal reason for churn.
+  - Do not infer a service category, customer history, or future booking without evidence.
+   - Every classification record must retain an exact supporting quote from the masked input and a short explanation.
+   - Quote text must be copied from the supplied masked record, never invented; the immutable raw text remains local.
+  - Synthetic customer-review examples are intentionally excluded from this scaffold.
+  - Worked examples will be added from approved real records during the pilot milestone.
+
+dimensions:
+  relevance:
+    type: single
+    definition: Whether the record concerns an Urban Company service experience or a household-service decision relevant to discovery.
+    allowed_labels:
+      relevant: Clearly concerns the product, a service experience, or a related household-service decision.
+      not_relevant: Clearly unrelated to the research scope.
+      unknown: The record is too ambiguous to determine relevance.
+    examples:
+      correct: Evidence directly connects the record to the dimension.
+      incorrect: Assigning relevance only from a star rating or a generic word such as service.
+
+  service_category:
+    type: single
+    definition: The service category explicitly named or clearly described in the source.
+    allowed_labels:
+      beauty: Beauty or salon-at-home service.
+      cleaning: Home, bathroom, kitchen, sofa, or similar cleaning service.
+      repairs: General home repair service not covered by a more specific label.
+      appliance_repair: Appliance repair or maintenance.
+      plumbing: Plumbing service.
+      electrical: Electrical service.
+      painting: Painting or wall-related service.
+      pest_control: Pest-control service.
+      instahelp: InstaHelp service reference.
+      other: A clearly named category outside the listed labels.
+      unknown: No category is supported by the source.
+    examples:
+      correct: Use the named category or a clearly described service.
+      incorrect: Inferring a category from a generic complaint about an appointment.
+
+  customer_context:
+    type: multi
+    definition: Customer or household context explicitly stated in the source.
+    allowed_labels:
+      household_service_need: A household service need is described.
+      urgent_problem: The source describes an urgent or unexpected problem.
+      planned_maintenance: The source describes planned or routine maintenance.
+      first_time_mention: The source explicitly describes a first booking or first use.
+      existing_customer_mention: The source explicitly describes a previous Urban Company use.
+      unknown: No supported context is stated.
+    examples:
+      correct: Apply a label only when the source states or directly supports that context.
+      incorrect: Treating every review as a first-time or repeat customer.
+
+  journey_stage:
+    type: single
+    definition: The customer journey stage represented by the evidence.
+    allowed_labels:
+      need_recognition: Recognising or describing a household service need.
+      consideration: Comparing Urban Company with another option or deciding whether to use it.
+      service_discovery: Finding or understanding the appropriate service.
+      booking_confidence: Assessing trust, quality, availability, value, or readiness to book.
+      service_in_progress: Evidence about an active, ongoing, or in-flight service interaction (e.g. professional dispatch, arrival, delays during scheduled delivery window, live technician interactions on-site, or active fulfillment issues).
+      post_service: Evidence after a service has been completed, delivered, or concluded (e.g. evaluation of workmanship, post-job billing/payment resolution, aftermath, or retrospective review of completed service quality).
+      repeat_or_switch: Explicit evidence of rebooking, switching, or not returning.
+      unknown: Journey stage is not supported.
+    examples:
+      correct: Choose the stage supported by the customer statement. Distinguish active fulfillment (service_in_progress) from completed/delivered service evaluation (post_service).
+      incorrect: Treating a negative review as proof that the customer reached a repeat decision.
+
+  need_trigger:
+    type: multi
+    definition: The event or situation that triggered the household service need, when stated.
+    allowed_labels:
+      breakdown_or_failure: A breakdown, fault, damage, or service failure created the need.
+      routine_maintenance: Routine, recurring, or preventive need.
+      cleanliness_or_appearance: Cleanliness, appearance, grooming, or presentation need.
+      seasonal_need: Seasonal, weather-related, or festival-related need.
+      move_or_event: Moving, hosting, marriage, renovation, or another event.
+      recommendation: A recommendation triggered consideration or discovery.
+      unknown: No trigger is supported.
+    examples:
+      correct: Use only a trigger stated or directly described by the source.
+      incorrect: Assuming seasonality because a service is commonly seasonal.
+
+  booking_motivation:
+    type: multi
+    definition: The reason the customer chose or considered Urban Company, when stated.
+    allowed_labels:
+      convenience: Convenience, ease, or time saving.
+      trust: Trust, safety, brand confidence, or professional confidence.
+      quality_expectation: Expected quality or expertise.
+      availability: Availability, speed, or appointment access.
+      recommendation: Recommendation from a person or public source.
+      app_discovery: Discovery through the app or its search experience.
+      price_value: Price, value, or scope-value consideration.
+      unknown: No motivation is supported.
+    examples:
+      correct: Tag a motivation only when the source connects it to the booking decision.
+      incorrect: Treating a low rating as evidence that price motivated the booking.
+
+  expected_outcome:
+    type: multi
+    definition: The result the customer expected from the service.
+    allowed_labels:
+      job_completed: The requested task completed successfully.
+      speed: Fast completion or quick resolution.
+      professionalism: Professional conduct or communication.
+      quality: Quality, effectiveness, or durability.
+      transparent_scope: Clear service scope, inclusions, or communication.
+      safe_service: Safe, respectful, or trustworthy service delivery.
+      unknown: No expected outcome is supported.
+    examples:
+      correct: Link the label to an explicitly stated expectation.
+      incorrect: Treating the platform's general service promise as the customer's expectation.
+
+  post_service_perception:
+    type: single
+    definition: The customer's stated perception of the completed or attempted service.
+    allowed_labels:
+      positive: Clearly positive perception.
+      negative: Clearly negative perception.
+      mixed: Positive and negative perceptions are both stated.
+      neutral: Factual or neutral account without a clear evaluation.
+      not_stated: No post-service perception is stated.
+      unknown: The text is too ambiguous to classify.
+    examples:
+      correct: Reflect the customer's stated evaluation without adding causes.
+      incorrect: Converting a neutral service description into positive sentiment.
+
+  future_need:
+    type: single
+    definition: Evidence about a future household-service need or intention.
+    allowed_labels:
+      explicit_future_need: The source explicitly states a future or recurring need.
+      routine_or_likely_future_need: The source explicitly describes a routine service pattern or recurring schedule.
+      no_future_need_stated: The customer explicitly addresses future engagement, continuity, or repeat intentions and explicitly states there is no future need or intention to book.
+      unknown: The source does not discuss future needs or intentions, is silent on future service requirements, or is too ambiguous to determine.
+    examples:
+      correct: Use explicit future language, an explicitly described routine, or an explicit statement disclaiming future needs. Use unknown when the review is silent about future needs or intentions.
+      incorrect: Selecting no_future_need_stated merely because a review about a past service does not mention future needs (use unknown instead).
+
+  repeat_barrier:
+    type: multi
+    definition: A stated or directly described factor that may make another booking harder.
+    allowed_labels:
+      service_quality: Quality or outcome concern.
+      professional_conduct: Technician conduct, communication, or professionalism concern.
+      trust: Safety, reliability, transparency, or brand-trust concern.
+      price_or_value: Price, value, scope, or unexpected-charge concern.
+      availability_or_convenience: Scheduling, access, delay, or convenience concern.
+      service_recovery: Complaint handling, refund, redo, or recovery concern.
+      discoverability: Difficulty finding or understanding the right service.
+      no_barrier_stated: No repeat barrier is stated.
+      unknown: The source is insufficient to classify a barrier.
+    examples:
+      correct: Require a customer statement or directly described obstacle.
+      incorrect: Treating any complaint as proof that the customer will not return.
+
+  alternative_behaviour:
+    type: multi
+    definition: A stated action outside the Urban Company booking path.
+    allowed_labels:
+      used_another_provider: Used or chose another provider.
+      used_local_technician: Used a local technician or independent provider.
+      asked_neighbour_or_family: Asked a neighbour, family member, or friend.
+      used_whatsapp_recommendation: Used or requested a WhatsApp recommendation.
+      delayed_service: Delayed the service need.
+      did_not_book: Explicitly did not proceed with a booking.
+      unknown: No alternative behaviour is supported.
+    examples:
+      correct: Tag only an action explicitly stated by the source.
+      incorrect: Inferring switching from a general complaint.
+
+  customer_response:
+    type: single
+    definition: The customer's explicit response or action following the relevant experience.
+    allowed_labels:
+      booked: Booked the service, without explicit repeat evidence.
+      considering_booking: Considering a booking but has not stated completion.
+      rebooked: Explicitly booked again or returned for another service.
+      switched: Explicitly chose another provider.
+      complained: Submitted or described a complaint.
+      requested_refund_or_recovery: Requested refund, redo, replacement, or support recovery.
+      delayed_or_avoided: Explicitly delayed or avoided booking.
+      unknown: No response is supported.
+    examples:
+      correct: Use the customer's stated action, not the review rating.
+      incorrect: Treating positive sentiment as proof of rebooking.
+
+  unmet_need:
+    type: text
+    definition: A concise evidence-based statement of what the customer needed but did not receive.
+    allowed_labels:
+      not_stated: No unmet need is supported by the source.
+    examples:
+      correct: Write a short explanation grounded in the original text.
+      incorrect: Introducing a need that the customer never mentioned.
+
+  repeat_evidence:
+    type: single
+    definition: The strength and direction of explicit evidence about another booking.
+    allowed_labels:
+      explicit_repeat: Explicitly states that the customer booked or used the service again.
+      explicit_non_return: Explicitly states that the customer will not return or did not return after an observable opportunity.
+      explicit_switch: Explicitly states a move to another provider.
+      repeat_intent_only: Expresses future intent without evidence of a completed repeat.
+      no_repeat_evidence: The source does not discuss repeat behaviour.
+      unknown: The source is too ambiguous.
+    examples:
+      correct: Require explicit repeat, non-return, switch, or intent language.
+      incorrect: Inferring repeat behaviour from satisfaction, rating, or complaint alone.
+
+  sentiment:
+    type: single
+    definition: Supporting emotional or evaluative tone of the source.
+    allowed_labels:
+      positive: Predominantly positive tone.
+      negative: Predominantly negative tone.
+      mixed: Positive and negative tone are both present.
+      neutral: Mainly factual or non-evaluative tone.
+      unknown: Tone is unclear.
+    examples:
+      correct: Use sentiment only as supporting context.
+      incorrect: Using sentiment as a substitute for repeat evidence.
+
+required_output:
+  supporting_evidence_excerpt: Exact supporting text copied from the supplied masked record.
+  explanation: Short explanation of why the selected labels are supported.
+  validation_status: One of valid, invalid, needs_review, or not_run.

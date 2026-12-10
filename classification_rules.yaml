@@ -1,0 +1,1201 @@
+# Local pain-point classification rules. Read by pipeline/rule_classifier.py; no model, no network.
+#
+# How to read a pattern (matched on lower-case text without punctuation or apostrophes; dont = don't):
+#   <NAME>   one of the words under "terms"          late|delayed   either word
+#   " ~3 "   up to 3 other words in between          \w*            any word ending
+# A pattern matches whole words inside one sentence. Change "version" whenever anything below changes.
+#
+# strength   strong: assigns the category. weak: too generic to assign it; the review goes to human review.
+# negatable  true: "not late", "no hidden charges" are recorded but do not count (also inside the match).
+#            false: the pattern itself is a negative statement ("did not come").
+# requires   at least one must appear in the same sentence.      exclude   none may overlap the match.
+# contradicted_by   positive statements (counter_evidence) that make the match contradictory -> human review.
+# service_pain_point: false (on a category)   reported apart from service pain points (company policy).
+# priority   higher is evaluated and listed first. A specific category outranks a generic complaint in the same review.
+version: "1.2.0"
+
+categories:
+  support:
+    name: Customer Support & Issue Resolution
+    theme_id: theme_support_resolution
+    golden_labels: [service_recovery]
+  app:
+    name: App Usability & Service Discovery
+    theme_id: theme_app_discovery
+    golden_labels: [discoverability]
+  booking:
+    name: Booking, Scheduling & Arrival Reliability
+    theme_id: theme_booking_scheduling
+    golden_labels: [availability_or_convenience]
+  quality:
+    name: Service Quality & Incomplete Outcomes
+    theme_id: theme_service_quality
+    golden_labels: [service_quality]
+  pricing:
+    name: Pricing & Unexpected Charges
+    theme_id: theme_pricing_transparency
+    golden_labels: [price_or_value]
+  conduct:
+    name: Professional Conduct & Trust
+    theme_id: theme_professional_conduct
+    golden_labels: [professional_conduct, trust]
+  device:
+    name: Own-brand Device Reliability
+    theme_id: theme_device_reliability
+    golden_labels: []
+  packages:
+    name: Packages, Memberships & Minimum Orders
+    theme_id: theme_packages_minimum_orders
+    golden_labels: []
+  policy:
+    name: Company Policy & Worker Treatment (not a service pain point)
+    theme_id: theme_company_policy
+    golden_labels: []
+    service_pain_point: false  # reported apart from service pain points
+
+spelling:
+  clining: cleaning
+  cleening: cleaning
+  frud: fraud
+  pore: poor
+  disponted: disappointed
+  dissapointed: disappointed
+  disapointed: disappointed
+  tripple: triple
+  reate: rate
+  sarvesh: service
+  waist: waste
+  wast: waste
+  costumer: customer
+  coustmer: customer
+  coustomer: customer
+  custmer: customer
+  custumer: customer
+  custamer: customer
+  custmor: customer
+  cutomer: customer
+  costomer: customer
+  proffesional: professional
+  profesional: professional
+  proffessional: professional
+  professinal: professional
+  profesionals: professionals
+  proffesionals: professionals
+  unprofesional: unprofessional
+  unproffesional: unprofessional
+  unproffessional: unprofessional
+  servise: service
+  sarvice: service
+  servce: service
+  serivce: service
+  servic: service
+  behavior: behaviour
+  behaviors: behaviours
+  behaviur: behaviour
+  behavour: behaviour
+  misbehavior: misbehaviour
+  reshedule: reschedule
+  reschdule: reschedule
+  rescheduled: rescheduled
+  resheduled: rescheduled
+  cancle: cancel
+  cancell: cancel
+  cancled: cancelled
+  canceled: cancelled
+  cancelleded: cancelled
+  canceling: cancelling
+  cancelation: cancellation
+  chatboot: chatbot
+  chartboot: chatbot
+  chartbot: chatbot
+  chatbots: chatbot
+  froud: fraud
+  frod: fraud
+  fruad: fraud
+  froad: fraud
+  farud: fraud
+  scame: scam
+  warrenty: warranty
+  warrant: warranty
+  waranty: warranty
+  expencive: expensive
+  expensiv: expensive
+  expansive: expensive
+  wrost: worst
+  worest: worst
+  varry: very
+  vary: very
+  technicion: technician
+  techician: technician
+  technican: technician
+  tecnician: technician
+  technitian: technician
+  avalable: available
+  availabe: available
+  avilable: available
+  availble: available
+  avaliable: available
+  applicaton: application
+  aplication: application
+  pathatic: pathetic
+  pethetic: pathetic
+  phathetic: pathetic
+  responce: response
+  resolv: resolve
+  donot: dont
+  didnot: didnt
+  doesnot: doesnt
+  cannot: cant
+  patner: partner
+  patners: partners
+  rudely: rudely
+  demage: damage
+  damege: damage
+  demaged: damaged
+  qualty: quality
+  quallity: quality
+
+terms:
+  NOT: [not, 'no', dont, doesnt, didnt, cant, couldnt, wont, wouldnt, isnt, wasnt, arent, werent, hasnt, havent, hadnt, never, none, nobody, unable, nahi, nahin, nai, nhi, without]
+  BAD: [worst, worse, bad, poor, poorest, poorly, pathetic, horrible, terrible, awful, disgusting, useless, third class, rubbish, substandard, sub standard, unacceptable, disappointing, unsatisfactory, unsatisfying, worthless, ridiculous, bekar, bakwas, ghatiya, ghatia, lousy, shoddy, sloppy, hopeless, mediocre, subpar, waste, faltu, atrocious, appalling, zero, nonexistent, non existent]
+  NOTGOOD: ['(?:not|isnt|wasnt|arent|werent|never|doesnt|dont) ~2 (?:good|great|satisf\w+|up to the mark|upto the mark|up to mark|proper|properly|worth it|best|expected|acceptable)']
+  PRO: ['professionals?', 'technicians?', 'partners?', 'helpers?', 'maids?', 'plumbers?', 'electricians?', 'carpenters?', 'cleaners?', 'painters?', 'beauticians?', 'barbers?', 'therapists?', 'workers?', 'mechanics?', 'experts?', 'service (?:guy|man|men|person|boy|provider|engineer)s?', 'servicemen', 'guys?', 'ladies', 'lady', 'bai', 'didi', 'engineers?', 'agents? who came', 'stylists?', 'masseurs?', 'masseuse', 'insta ?help(?:ers?)?', 'instamaids?']
+  SUPPORT: ['customer (?:care|support|service|services|helpline|help|executives?|representatives?|relations?)', 'customercare', 'support (?:team|system|staff|executives?|agents?|service|person|center|centre|line|number|chat)', 'support', 'helpline', 'help ?line', 'help ?desk', 'call cent(?:er|re)', 'help cent(?:er|re)', 'care team', 'grievance (?:team|cell)']
+  BOT: ['(?:bot|chatbot|chat|ai) riya', 'riya (?:bot|chat\w*|ai)', '(?:bot|chatbot|ai) rai', '(?:ai |chat )?bots?', 'chatbot', '(?:ai |bot |chatbot )?ria', 'ai (?:help|system|chat)', 'ai (?:agent|assistant|support|chat)', 'automated (?:chat|reply|replies|response|responses|messages?)']
+  ISSUE: ['issues?', 'problems?', 'complain(?:t|ts|s)?', 'quer(?:y|ies)', 'concerns?', 'tickets?', 'grievances?', 'matter', 'cases?']
+  PLACE: ['areas?', 'locations?', 'city', 'cities', 'pin ?codes?', 'places?', 'town', 'locality', 'region', 'address', 'district', 'village', 'society']
+  WORK: ['work', 'job', 'cleaning', 'repair', 'installation', 'painting', 'quality', 'workmanship', 'finishing', 'servicing', 'massage', 'haircut', 'hair cut', 'facial', 'waxing', 'pedicure', 'manicure', 'result', 'results', 'plumbing', 'deep clean(?:ing)?', 'pest control']
+  PRICE: [price, prices, pricing, cost, costs, rate, rates, charges, fees, fare, tariff]
+
+negation:
+  window: 3
+  cues: [not, 'no', never, dont, doesnt, didnt, isnt, wasnt, arent, werent, hasnt, havent, hadnt, wont, wouldnt, cant, couldnt, without, nor, neither, zero, nahi, nahin, nai, nhi, nothing, nobody, none, hardly, free]
+  # These contain a cue but do not negate.
+  not_negation: ['not only', 'not just', 'no doubt', 'why not', 'no wonder', 'no matter', 'never ~1 (?:seen|experienced|expected|faced|thought|had) ~1 (?:such|this|so|worse|these|that)', 'not even', 'if not', 'no longer', 'feel free', 'no less', 'not to mention', 'zero star', 'no star', '(?:zero|nil) ~1 (?:<SUPPORT>|help|response|quality|experience|service|professionalism|knowledge|skills?|value|ethics)', '<SUPPORT> ~2 (?:is |was )?zero', 'never again', 'dont ~2 (?:book|use|buy|trust|install|download|go|take|waste|fall|recommend|choose|hire|opt)', 'not ~1 (?:recommend\w*|book|use|buy|going|happy|satisfied)', 'wont ~1 (?:recommend|book|use)']
+
+context:
+  # Only for negatable rules: a conditional statement is not a report of what happened.
+  hypothetical: ['if', 'unless', 'might', 'may', 'maybe', 'may be', 'perhaps', 'i hope', 'hope', 'in case', 'afraid', 'fear', 'suppose', 'imagine']
+  # A complaint about somebody else.
+  other_provider: ['unlike ~3 (?:other|others|local|snabbit|pronto|yes madam|noida|housejoy)', '(?:other|local|outside|roadside) (?:apps?|companies|company|vendors?|providers?|technicians?|shops?|plumbers?|electricians?|maids?|services?|platforms?|agenc\w+)', 'in the market', 'local ones', 'local guys', 'snabbit', 'pronto']
+  # A wish or a promise is not evidence that it went well.
+  counter_ignored: ['should', 'please', 'pls', 'plz', 'must', 'expect\w*', 'need', 'want\w*', 'claim\w*', 'promis\w*', 'supposed', 'said', 'says', 'told', 'hoping', 'request', 'earlier', 'initially', 'used to', 'if', 'first time', 'kindly', 'why', 'before', 'was once', 'so called', 'advertis\w*', 'mention\w*', 'show\w*']
+
+counter_evidence:
+  punctual: ['(?:came|come|comes|arriv\w*|reach\w*|service|always|very|was|were|is|are|right|done|well) ~1 on time', 'punctual', 'arriv\w* early', 'before time', 'ahead of time', 'on time service', 'prompt service', 'perfect timings?', 'timely service']
+  app_good: ['(?:good|great|easy|nice|excellent|best|amazing|superb|useful|wonderful|fantastic|helpful|lovely) (?:app|application)', '(?:app|application) is ~1 (?:good|great|easy|nice|excellent|amazing|superb|useful|best)', 'easy to (?:use|book|navigate)', 'user friendly']
+  support_good: ['(?:good|great|excellent|helpful|responsive|quick|best|nice|amazing) <SUPPORT>', '<SUPPORT> (?:is|was|are|were) ~1 (?:good|great|excellent|helpful|responsive|quick|nice|amazing)', '<ISSUE> ~2 (?:was|got|is|has been|were) ~1 (?:resolved|solved)', '(?:got|received) ~2 refund', 'refund ~1 (?:received|processed|credited)']
+  work_good: ['(?:good|great|excellent|nice|amazing|superb|perfect|fantastic|best) <WORK>', '<WORK> (?:is|was|were) ~1 (?:good|great|excellent|nice|amazing|superb|perfect)']
+  work_fixed: ['(?:is|are) ~1 working ~1 (?:fine|properly|well|perfectly|good|now|great)', 'now ~3 working', 'fixed (?:it|the|my)', '(?:solved|resolved|rectified|diagnosed) ~2 (?:problem|issue|fault|leak\w*)', 'repaired (?:it|the|my|perfectly)', 'works ~1 (?:fine|perfectly|well|great)']
+  price_good: ['(?:reasonable|affordable|fair|competitive|good|best) ~1 <PRICE>', '<PRICE> (?:is|are|was|were) ~1 (?:reasonable|affordable|fair|good)', 'value for money', 'worth the (?:money|price)']
+  conduct_good: ['polite', 'courteous', 'respectful', 'well behaved', 'well mannered', 'humble', 'friendly', '(?:very|highly|extremely|really|so|quite|and) professional', 'professionals? (?:is|are|was|were) ~1 (?:good|great|nice|excellent)', 'trustworthy']
+
+rules:
+  # ---------------------------------------------------------------- Customer Support & Issue Resolution
+  - id: SUP-01
+    category: support
+    strength: strong
+    priority: 80
+    negatable: false
+    description: Support or a human can't be reached.
+    patterns:
+      - '(?:no|zero|lack of|without) ~2 <SUPPORT>'
+      - '<SUPPORT> ~4 (?:not available|unavailable|not reachable|unreachable|not there|not exist|doesnt exist|nonexistent)'
+      - '<NOT> ~1 have ~3 <SUPPORT>'
+      - '(?:not able|unable|cant|couldnt|no way|impossible|difficult|hard|never|no option|no options|no means|nowhere|no one|nobody|no provision) ~2 (?:contact|reach|connect|talk|speak|complain|call|escalate|raise)(?: to| with| out to)?(?: ~3 (?:them|support|customer care|customer service|human|agent|executive|anyone|person|company|someone|somebody|team|complaint|issue|uc|urban company|concern))?'
+      - '(?:no|not|without|any) ~1 (?:human|real person|actual person|live agent|live person)(?: ~1 (?:support|agent|interaction|contact|interface|being|to talk|available|assistance|help))?'
+      - '(?:no|not ~2 any|dont ~2 any|without) ~1 (?:contact|phone|helpline|complaint|toll free|help|call) (?:number|option|no|detail|details|section|button)'
+      - 'no option ~3 (?:help|contact|complain|complaint|complaints|call|support|raise|feedback)'
+      - '(?:contact|helpline|customer care|customer support|support) (?:number|no) ~3 (?:not|missing|unavailable|doesnt|isnt)'
+    exclude:
+      - 'no ~1 (?:issue|issues|problem|complaint|complaints) ~1 with ~2 <SUPPORT>'
+      - 'no need ~4 <SUPPORT>'
+  - id: SUP-02
+    category: support
+    strength: strong
+    priority: 75
+    negatable: false
+    description: Support is only a bot, or the bot doesn't help.
+    patterns:
+      - '(?:only|just|useless|dumb|stupid|robotic|pathetic|worst|hopeless|basic|silly|irritating|annoying|damn|bloody) ~2 <BOT>'
+      - '<BOT> ~6 (?:not|doesnt|dont|cant|never|unable|useless|same|worst|pathetic|nothing|no|wont|fails?|keeps?|closes?|stupid|instead|waste|bad|poor|hopeless)'
+      - '(?:instead of|rather than|replaced by|replaced) ~2 (?:human|humans|people|person) ~3 <BOT>'
+      - '<BOT> ~4 (?:instead of|rather than) ~2 (?:human|humans|people|person)'
+      - '(?:talk|talking|chat|chatting|deal|dealing|speak|stuck|connect|connected|connects|reply|replies|answer\w*|handled|managed) ~3 <BOT>'
+      - '(?:the ai|their ai|this ai|your ai|ai system|ai chat|ai help|bot|chatbot) ~6 (?:not|doesnt|dont|cant|couldnt|refus\w*|repeat\w*|bekar|useless|worst|difficult|loops?|understand|annoying|irritating)'
+      - '(?:remove|replace) ~2 (?:the )?(?:ai|bot|chatbot) ~3 (?:for|from|in|with)'
+    exclude:
+      - 'ai (?:is|was) (?:good|great)'
+  - id: SUP-03
+    category: support
+    strength: strong
+    priority: 70
+    description: Support is described as bad, rude or unhelpful.
+    contradicted_by: [support_good]
+    patterns:
+      - '<BAD> (?:and <BAD> |ever )?<SUPPORT>'
+      - '<SUPPORT> ~4 <BAD>'
+      - '(?:unhelpful|irresponsible|incompetent|rude|unresponsive|clueless|helpless) ~1 <SUPPORT>'
+      - '<SUPPORT> ~6 (?:unhelpful|irresponsible|incompetent|rude|rudely|unresponsive|clueless|helpless|joke|sucks|pathetic|arrogant)'
+      - '(?:agent|executive|customer care|support) ~4 (?:triggered|irritat\w*|nonsense questions)'
+  - id: SUP-04
+    category: support
+    strength: strong
+    priority: 70
+    negatable: false
+    description: Support doesn't help, answer or understand.
+    patterns:
+      - '<SUPPORT> ~5 (?:not|doesnt|dont|didnt|never|cant|wont|isnt|arent|refus\w*|fail\w*|unable) ~3 (?:help\w*|respon\w*|repl\w*|answer\w*|resolv\w*|solv\w*|understand\w*|listen\w*|good|connect\w*|pick\w*|bother\w*|care|cares|support\w*|assist\w*|act\w*|interested|cooperat\w*|useful|proper|satisf\w*|up to the mark|receiv\w*|attend\w*|work\w*)'
+      - '(?:no|not|didnt|dont|doesnt|never|without) ~2 (?:response|reply|replies|revert|answer|help|support|assistance|update|acknowledg\w*) ~2 (?:from|by) ~2 (?:<SUPPORT>|company|team|urban|uc|them|anyone|your|their|the side)'
+      - '<SUPPORT> ~2 (?:sunte|sunta|suno) ~2 (?:nahi|nai|nhi)'
+      - '(?:customer care|support) ~6 sunte ~1 (?:nahi|nai|nhi)'
+      - '(?:no|not|without) ~1 proper coordination'
+  - id: SUP-05
+    category: support
+    strength: strong
+    priority: 75
+    negatable: false
+    description: Refund refused, missing or delayed.
+    patterns:
+      - '(?:no|zero|without) ~2 refunds?'
+      - '(?:not|didnt|dont|doesnt|havent|hasnt|never|wont|cant|isnt|refus\w*|den(?:y|ied|ying)|reject\w*) ~4 refund\w*'
+      - 'refund\w* ~4 (?:not|never|denied|pending|refused|rejected|delayed|delay|isnt|hasnt|wasnt|didnt|still|nahi|nhi)'
+      - '(?:waiting|wait|asking|asked|begging|fight\w*|struggl\w*|chasing|follow\w*|request\w*|want|need|give|where is) ~4 (?:refund|money back)'
+      - '(?:not|didnt|dont|never|wont|havent|hasnt|refus\w*) ~3 (?:return\w*|give|gave|giving|get|got|receiv\w*) ~4 (?:money|amount|payment) back'
+      - '(?:money|amount|payment) ~3 not ~2 (?:returned|refunded|credited|reversed)'
+      - '(?:only|partial|half|less) ~2 refund\w*'
+      - '(?:refund|money|amount|cashback|cash back) ~6 (?:not|never|havent|didnt|no|nahi|nhi) ~3 (?:received|credited|returned|return|come|refunded|wapas|vapas)'
+      - '(?:refund|money) ~3 (?:take|takes|taking) ~3 (?:so much|long|too much|many) ~1 (?:time|days)'
+      - 'cut ~2 (?:my )?(?:whole |all )?(?:money|mony|amount)'
+    exclude:
+      - 'refund\w* ~2 (?:not|isnt) (?:required|needed|necessary)'
+      - '(?:dont|didnt|not) ~1 (?:need|want|ask) ~3 refund'
+  - id: SUP-06
+    category: support
+    strength: strong
+    priority: 70
+    negatable: false
+    description: An issue or complaint stays unresolved.
+    patterns:
+      - '<ISSUE> ~5 (?:not|never|isnt|wasnt|hasnt|havent|didnt|un) ~3 (?:resolv\w*|solv\w*|address\w*|fix\w*|rectif\w*|redress\w*|entertain\w*|taken seriously|handled|sorted)'
+      - '(?:not|never|didnt|dont|doesnt|cant|wont|unable|refus\w*|fail\w*|isnt|arent|no one|nobody) ~4 (?:resolv\w*|solv\w*|address\w*|rectif\w*|entertain\w*) ~4 (?:<ISSUE>|it|this|anything)'
+      - '(?:no|without|zero) ~2 (?:resolution|resolutions|redressal)'
+      - '<NOT> ~3 any ~2 (?:resolution|redressal|solution)'
+      - '(?:no|not|without) ~2 (?:proper |concrete |solid |clear )?solutions?'
+      - 'unresolved'
+      - 'issue still'
+      - '(?:clos\w*) ~4 (?:ticket|complaint|chat|case|request|issue)s? ~4 without'
+      - '(?:ticket|complaint|chat|case)s? ~4 clos\w* ~3 (?:without|but|automatically)'
+      - '(?:resolution|redressal|grievance) ~4 (?:pending|poor|worst|bad|pathetic|delayed|not)'
+  - id: SUP-07
+    category: support
+    strength: strong
+    priority: 65
+    negatable: false
+    description: No accountability, or responsibility refused.
+    patterns:
+      - '(?:no|zero|lack of|without) ~1 (?:accountability|responsibility|ownership)'
+      - '(?:not|dont|doesnt|didnt|never|wont|refus\w*|den\w+|isnt|arent|no one|nobody|avoid\w*) ~3 (?:responsib\w+|accountable|accountability|ownership)'
+      - '(?:not|dont|doesnt|didnt|never|wont|refus\w*) ~2 (?:bother\w*|care|cares) ~2 (?:about|for|after) ~2 customers?'
+      - 'wash\w* ~2 hands'
+      - 'pass\w* the (?:buck|blame)'
+  - id: SUP-08
+    category: support
+    strength: strong
+    priority: 60
+    negatable: false
+    description: Nobody replies, calls back or answers.
+    patterns:
+      - '(?:no|zero|without any) ~1 (?:response|reply|replies|revert|call back|callback|follow up|acknowledg\w*|communication|update|updates)'
+      - '(?:not|didnt|dont|never|havent|poor|bad|worst|pathetic) ~3 (?:response|reply|revert)'
+      - '(?:not|nobody|no one|never|dont|didnt|doesnt|none|isnt|arent|wont|havent) ~3 (?:respond\w*|reply|replied|replying|responsive|revert\w*|call\w* back|getting back|got back|contact\w* (?:me|us))'
+      - '(?:calls?|emails?|mails?|messages?|chats?) ~3 (?:not answered|unanswered|ignored|not returned|go unanswered)'
+      - '(?:gave|given|get|got|give) ~3 (?:runaround|run around)'
+      - '(?:kept|keep|keeps) ~2 (?:transferring|transferred|redirecting|disconnecting|postponing)'
+    requires:
+      - '<SUPPORT>'
+      - '(?:company|team|urban|uc|executives?|emails?|mails?|chat|complain\w*|tickets?|app|management|office|issue|problem|query|refund|feedback|resolution)'
+  - id: SUP-09
+    category: support
+    strength: strong
+    priority: 60
+    negatable: false
+    description: Warranty or guarantee not honoured.
+    patterns:
+      - '(?:warranty|guarantee) ~5 (?:not|denied|deny|denying|refus\w*|fake|false|never|doesnt|didnt|no use|useless|void|rejected)'
+      - '(?:not|no|deny|denied|denying|refus\w*|fake|false|didnt|doesnt|dont|never) ~4 (?:warranty|guarantee)'
+      - 'in the name of warranty'
+      - '(?:warranty|guarantee|garantee|amc) ~6 (?:kabhi nhi|kabhi nahi|nahi|nhi|refused|not provide\w*|no service)'
+      - 'after ~2 amc ~4 (?:not|no) ~2 (?:provid\w*|service)'
+  - id: SUP-10
+    category: support
+    strength: strong
+    priority: 60
+    negatable: false
+    description: Repeated follow-up or chasing about an issue.
+    patterns:
+      - '(?:follow\w*) up ~4 (?:since|for|from|multiple|many|several|daily|every|with|but|so many|days|times|last)'
+      - '(?:chasing|chased|running behind|run behind|running around) ~4 (?:them|company|support|urban|uc|customer|team|days|weeks|months)'
+      - '(?:called|calling|complained|complaining|contacted|contacting|emailed|raised|mailed) ~6 (?:multiple|several|many|so many|numerous|\d+|three|four|five|ten|hundred) times'
+      - '(?:raised|registered|filed|lodged|logged) ~3 (?:complaint|complaints|ticket|tickets|issue|issues|concern) ~6 (?:but|no|not|still|nothing|yet|never)'
+    exclude:
+      - 'follow\w* up ~4 (?:was|were|is) (?:good|great|excellent)'
+
+  # ---------------------------------------------------------------- App Usability & Service Discovery
+  - id: APP-01
+    category: app
+    strength: strong
+    priority: 80
+    description: The app crashes, hangs or has technical errors.
+    contradicted_by: [app_good]
+    patterns:
+      - '(?:app|application|website|site) ~4 (?:crash\w*|hang|hangs|hanging|hanged|freez\w*|froze|lag|lags|laggy|lagging|glitch\w*|bugs?|buggy|slow|stuck|error|errors)'
+      - '(?:crash\w*|glitch\w*|bugs?|buggy|technical (?:error|errors|issue|issues|problem|problems|glitch)|errors?) ~3 (?:app|application|website)'
+      - '(?:slow|buggy|laggy|glitchy) (?:app|application|website)'
+      - '(?:slow|long|lot of time|too much time|forever) ~2 (?:loading|load)'
+      - 'technical (?:glitch|glitches|error|errors)'
+      - '(?:app|application) ~3 (?:is )?(?:breaking|lagging|lag|issue|issues|problem|problems)'
+      - '(?:lag|lags) in (?:the )?(?:app|application)'
+      - 'something went wrong'
+      - 'map issue'
+    exclude:
+      - 'bugs? ~3 (?:spray|control|pest|bed)'
+  - id: APP-02
+    category: app
+    strength: strong
+    priority: 80
+    negatable: false
+    description: The app does not work, open, load or update.
+    patterns:
+      - '(?:app|application|website|site|page) ~2 (?:not|isnt|doesnt|dont|never|wont|cant|stopped) ~1 (?:working|work|opening|open|opens|loading|load|loads|responding|respond|responsive|functioning|downloading|updating|update|install\w*|support\w*|showing|show|shows)'
+      - '(?:unable|not able|cant|couldnt) ~1 (?:to )?(?:open|access|use|download|install|update|load) ~2 (?:app|application|website)'
+      - 'app ~2 keeps? ~1 (?:loading|closing|buffering)'
+      - '(?:button|page|screen|link|map|filter|option) ~2 (?:not|isnt|doesnt) ~1 (?:working|work|opening|loading|clickable)'
+      - '(?:map|location|address|pin) ~3 (?:wrong|incorrect|inaccurate|not (?:updating|updated|correct|accurate|highlighted|detected|showing))'
+      - '(?:wrong|incorrect|inaccurate) (?:location|address|map)'
+      - 'payment ~1 (?:failed|failure|declined|not (?:going|working|processed))'
+      - '(?:not|cant|unable) ~3 (?:send|sending) ~2 message'
+  - id: APP-03
+    category: app
+    strength: strong
+    priority: 75
+    negatable: false
+    description: Login, OTP, sign-up or account problems.
+    patterns:
+      - '(?:unable|not able|cant|couldnt|not|wont) ~2 (?:login|log in|sign in|signin|sign up|signup|register|logout|log out)'
+      - '(?:login|log in|sign in|sign up|signup|registration) ~3 (?:not|problem|problems|issue|issues|error|fail\w*|unable|loop)'
+      - 'otp ~3 (?:not|never|didnt|isnt|problem|issue|error|wont) ~2 (?:receiv\w*|com\w*|work\w*|generat\w*|sent|send|arriv\w*|valid)?'
+      - '(?:not|didnt|never|unable|havent) ~2 (?:receiv\w*|get|getting|got) ~2 otp'
+      - '(?:unable|not able|cant|no option|not letting|not allow\w*|dont allow|doesnt allow) ~3 (?:delete|deactivate|close) ~3 account'
+      - '(?:unable|not able|cant|not letting|not allow\w*) ~3 (?:book|place|make|schedule|select|add|apply|edit|change|modify|update) ~3 (?:app|address|coupon|location|cart|number|profile)'
+  - id: APP-04
+    category: app
+    strength: strong
+    priority: 75
+    negatable: false
+    description: The service is not offered in the customer's area.
+    patterns:
+      - '(?:not|isnt|arent|never|no longer|stopped|unavailable|not yet|doesnt|dont|didnt) ~2 (?:available|serviceable|serving|provided|providing|provide|offered|operational|active|cover\w*|start\w*) ~5 (?:in|at|for|to|near|around) ~3 <PLACE>'
+      - '(?:no|not ~1 any) ~2 services? ~2 (?:in|at) ~2 \d{6}'
+      - '<PLACE> ~3 (?:not|isnt|arent|doesnt) ~1 (?:available|serviceable|served|covered|listed|supported|included)'
+      - '(?:no|dont have|not ~1 any) ~2 services? ~3 (?:in|at|for) ~3 <PLACE>'
+      - '(?:services?|app) ~2 (?:not|unavailable) ~2 (?:in|at) (?:my|our|this|many|most|some|small|other)'
+      - '(?:not|doesnt|dont|didnt) ~1 (?:serve|service|operate|deliver|cover) ~3 <PLACE>'
+      - 'unserviceable'
+      - '(?:please|pls|plz|kindly) ~2 (?:start|launch|provide|expand|extend|add|bring) ~4 (?:in|at|to) ~3 (?:<PLACE>|also)'
+      - '(?:not|doesnt|dont) ~2 (?:open|cater|deliverable|serve|serving|providing|provide) ~4 (?:in|at|to) ~3 (?:all|most|my|our|the|even) ~2 (?:locations?|areas?|city|pin ?codes?|location|area|ncr)'
+      - '(?:discontinued|stopped|removed) ~5 (?:services?|salon) ~4 (?:in|from) ~2 (?:my|our)?'
+      - '(?:when|will) ~6 (?:available|launch\w*|start\w*) ~3 (?:in|at) (?:our|my) (?:location|area|city)'
+      - 'location (?:is )?not deliverable'
+      - 'removed from my pin ?code'
+      - '(?:kindly|please|pls) ~3 launch ~2 (?:at|in)'
+      - '(?:doesnt|dont|not) ~2 insta ?help ~2 (?:service )?in my (?:area|location)'
+    exclude:
+      - '(?:professionals?|partners?|helpers?|maids?|slots?|experts?|technicians?) ~5 not ~2 available ~5 <PLACE>'
+  - id: APP-05
+    category: app
+    strength: strong
+    priority: 70
+    negatable: false
+    description: A service or option is hard to find, missing or unclear in the app.
+    patterns:
+      - '(?:cant|couldnt|unable|not able|dont|didnt|difficult|hard|tough) ~2 (?:find|search|locate|navigate|see) ~4 (?:services?|options?|categor\w+|app|section|bookings?|history)'
+      - '(?:services?|options?|categor\w+) ~3 (?:not|isnt|arent|doesnt|missing|removed|disappear\w*) ~2 (?:visible|show\w*|found|listed|there|displayed|appear\w*|in the app|on the app|available in (?:the )?app|from ~2 app)'
+      - 'no (?:option|options|provision|feature) ~1 (?:to|for|of)'
+      - '(?:should|need|must) ~2 (?:be|have|add|give|provide) ~3 (?:options?|feature|filter|categor\w+)'
+      - '(?:confusing|complicated|complex|misleading|cluttered|clumsy) ~2 (?:app|application|ui|ux|interface|website|navigation|menu)'
+      - '(?:app|application|ui|ux|interface|website|navigation) ~3 (?:confusing|complicated|complex|cluttered|clumsy|not user friendly|difficult)'
+      - '(?:not|isnt|never) ~1 user friendly'
+      - 'not all (?:options|services) ~4 (?:available|there|listed)'
+      - '(?:details?|description|information|instructions?) ~3 (?:not|isnt|arent|missing|unclear) ~2 (?:mentioned|clear|given|provided|available|shown|there)'
+      - '(?:right|correct) chat options'
+      - '(?:options?|menu|design|interface|ui|booking process) ~4 (?:not clear|confusing|difficult|hard|sucks|not intuitive|not user friendly|different to navigate)'
+      - '(?:nothing|not) ~1 intuitive'
+      - 'accessibility ~4 (?:terrible|poor|bad|issue|not)'
+      - '(?:not|isnt) (?:there )?in (?:the )?menu'
+      - '(?:there is )?no ~3 (?:installation|repair|servicing) service'
+      - 'no option (?:in your app )?for'
+    exclude:
+      - '(?:help|contact|support|complaint|customer) (?:options?|section|number)'
+      - 'no (?:option|options|provision) ~5 (?:contact|complain\w*|call|talk|speak|refund|support|help|raise|reach|connect|human|feedback)'
+  - id: APP-06
+    category: app
+    strength: strong
+    priority: 50
+    description: Intrusive ads, notifications or promotional calls.
+    patterns:
+      - '(?:too many|so many|lots of|unwanted|annoying|irritating|continuous|constant|spam) (?:ads|advertisements?|notifications?|promotion\w*|messages|whatsapp ~1 messages)'
+      - 'spamming'
+      - 'spam (?:messages|calls|notifications)'
+      - '(?:keep|keeps) (?:sending|spamming) ~3 (?:notifications?|messages|ads)'
+  - id: APP-90
+    category: app
+    strength: weak
+    priority: 10
+    description: The app is called bad without saying why.
+    contradicted_by: [app_good]
+    patterns:
+      - '<BAD> (?:ever )?(?:app|application|aap)'
+      - '(?:app|application) (?:is|was|hai|he|h) ~1 <BAD>'
+      - '(?:bekar|faltu|bakwas|ghatiya) app'
+  - id: APP-92
+    category: app
+    strength: weak
+    priority: 10
+    negatable: false
+    description: Service called not available without saying where or why.
+    patterns:
+      - '(?:services?|insta ?help|it|app) ~3 (?:not|isnt|arent|unavailable) ~1 available'
+      - '(?:show|shows|showing) ~2 (?:not available|unavailable)'
+  - id: APP-91
+    category: app
+    strength: weak
+    priority: 10
+    negatable: false
+    description: The app is called not good without saying why.
+    patterns:
+      - '(?:app|application) (?:is )?<NOTGOOD>'
+      - '<NOTGOOD> (?:app|application)'
+
+  # ---------------------------------------------------------------- Booking, Scheduling & Arrival Reliability
+  - id: BKG-01
+    category: booking
+    strength: strong
+    priority: 80
+    description: The professional arrived or the service started late.
+    contradicted_by: [punctual]
+    patterns:
+      - '(?:only|very|too|so|always|was|were|is|are|being) late'
+      - '(?:arriv\w*|came|come|comes|coming|reach\w*|show\w* up|turn\w* up|started|start|<PRO>|he|she|they|always|running|service|booking) ~4 late'
+      - '(?:late|delay\w*) by'
+      - '(?:mins?|minutes?|hours?|hrs?|hr|days?) ~1 (?:late|delay|delayed)'
+      - 'late (?:arrival|arrivals|coming|service|response time|aata|aaya|aate|aya|ate|aati)'
+      - '(?:delayed|delays|delaying|delay)'
+      - 'started (?:after|late by) ~1 \d+ (?:hours?|hrs?|mins?|minutes)'
+    exclude:
+      - 'late (?:night|evening|fee|fees|payment)'
+      - 'too late to'
+      - 'delay\w* ~4 (?:refund|response|reply|resolution|payment)'
+      - '(?:refund|response|reply|resolution|payment) ~4 delay\w*'
+      - 'its late'
+  - id: BKG-02
+    category: booking
+    strength: strong
+    priority: 80
+    negatable: false
+    description: Not on time or not at the booked time.
+    patterns:
+      - '(?:not|never|didnt|dont|doesnt|none|no|isnt|arent|wasnt|werent|nobody|rarely|hardly|wont) ~6 (?:on|at|in|as per) ~2 (?:time|timing|timings|schedule|scheduled time|schedule time|booked time|given time|right time|promised time|committed time|slot|time slot)'
+      - '(?:not|isnt|arent|no|never|lack of) ~1 punctual\w*'
+      - '(?:time|timing|samay) (?:pe|par|pr|se) ~1 (?:nahi|nhi|nai|nahin) ~1 (?:aata|aate|aaya|aya|ate|aati|aye|aaye|ata|hota|milta|karte)?'
+      - '(?:wrong|different|changed|changes|changing) ~2 (?:time|timing|timings|time slot|slot)s?'
+      - '(?:time|timing|slot) ~3 (?:not|never) ~1 (?:followed|maintained|respected|kept|honou?red)'
+    exclude:
+      - '(?:respon\w*|repl\w*|resolv\w*|refund\w*|support) ~4 (?:on|in) time'
+      - 'no ~6 in ~2 slot'
+      - 'one (?:at|in) a time'
+      - 'at the (?:same )?time of (?:booking|payment)'
+      - '(?:not|no) ~2 at (?:any|this|the same|that) time'
+  - id: BKG-03
+    category: booking
+    strength: strong
+    priority: 80
+    negatable: false
+    description: The professional did not come.
+    patterns:
+      - 'no shows?'
+      - '(?:didnt|never|doesnt|dont|not|nobody|no one|wont|none|wasnt|hasnt) ~3 (?:come|came|comes|coming|show\w* up|show up|showup|showed|turn\w* up|arriv\w*|visited|visit|reached|assigned)'
+      - '(?:professional|technician|partner|helper|maid|guy|person|worker|service) ~3 (?:nahi|nhi|nai) ~1 (?:aaya|aya|aata|aate|ate|ata|aayi|aye)'
+      - '(?:koi|banda) ~2 (?:nahi|nhi|nai) ~1 (?:aaya|aya|aata|aate|ate|ata|aayi|aye)'
+      - 'ghost(?:ed|ing)'
+      - '(?:didnt|did not|never) show (?:at|to|up at)'
+      - '(?:informing|informed|told|said) ~3 (?:at )?(?:the )?last moment ~4 (?:cant|cannot|not) ~2 (?:provide|come|do)'
+    exclude:
+      - '(?:i|we|ill|will) ~2 (?:never|not|wont) ~2 (?:come|coming) ~2 (?:back|again)?'
+      - '(?:refund|money|amount|otp|message|email|mail|cash|cashback|option|product|water|payment|call|stain|stains|dirt|dust) ~4 (?:come|came|comes|coming|arriv\w*|reach\w*|reached)'
+      - '(?:not|never|didnt) ~3 (?:come|came|coming) ~1 (?:out|off|clean|across|under|up with|down|to know|back to)'
+      - '(?:cant|unable|not able) ~2 (?:visit|reach)'
+      - '(?:not|never|didnt|dont) ~1 reach(?:ed)? ~1 (?:out|customer|support|any|agent|to them)'
+      - 'dont come (?:to|on|in) ~2 (?:app|platform|trap)'
+  - id: BKG-04
+    category: booking
+    strength: strong
+    priority: 75
+    description: The booking was cancelled by the company or the professional.
+    patterns:
+      - '(?:they|company|<PRO>|uc|urban company|urban clap|he|she|app|system|team|you|your|it|executives?|staff) ~4 (?:cancels?|cancelled|cancelling)'
+      - '(?:booking|bookings|service|services|appointments?|orders?|slots?|requests?|it) ~3 (?:was|were|got|is|are|gets|get|been|being|automatically|auto|getting) ~2 cancelled'
+      - 'cancel\w* ~5 (?:at the |at |in the )?(?:end|eleventh|11th) (?:minute|moment|min|hour)'
+      - '(?:end|eleventh) (?:minute|moment) ~2 cancel\w*'
+      - 'cancel\w* ~4 after ~2 (?:confirm\w*|accept\w*|assign\w*)'
+      - 'cancel\w* ~5 (?:at the |at |in the )?last (?:minute|moment|min|hour)'
+      - 'last (?:minute|moment|min) ~2 cancel\w*'
+      - '(?:cancelled|cancels|cancelling) (?:my|our|the|on|all|both|every|its|multiple|many) ~2 (?:bookings?|services?|orders?|appointments?|slots?|requests?|me|us|times?)'
+      - '(?:auto|automatically|suddenly|repeatedly|always|frequently|often|keep|keeps|kept) ~1 cancel\w*'
+      - '(?:multiple|frequent|repeated|many|constant|sudden) ~1 cancellations?'
+      - '(?:bookings?|services?|appointments?|slots?) ~2 (?:are |is |was |were |got )?(?:cancelling|cancelled|canceled) by (?:your|the|their)? ?(?:company|uc|side|end|professionals?|partners?|team)'
+      - 'cancel (?:ho|hogaya|ho gaya|ho chuki|ho chuka|kr di|kar di|kar diya|kr diya|krdi|kardi|kar dete|kr dete)'
+      - 'cancel\w* (?:automatically|auto)'
+      - 'cancellations? (?:are|is) ~1 (?:the norm|common|frequent|regular)'
+      - '(?:dropping|dropped) (?:my )?booking'
+      - '(?:denied|denying|refused|refusing) ~3 (?:to )?(?:come|do the service|provide|provide the service|do it)'
+    exclude:
+      - 'cancellations? ~2 (?:our|my) (?:side|end)'
+      - 'cancel\w* ~1 (?:fee|fees|charge|charges|charged|policy|policies|amount|penalty|option|button)'
+      - '(?:allow\w*|let|lets|option|able|refus\w*|asked|ask|asks|asking|told|tell|tells|telling|forc\w*|request\w*|want\w*|wanted|said|made|insist\w*|had|have|pressur\w*) ~3 (?:to )?cancel'
+      - '(?:i|we) ~1 (?:have |had )?cancel(?:led)?'
+      - '(?:request\w*|asked for|ask for) ~2 cancellations?'
+      - '(?:when|if|after|once) ~1 (?:customers?|we|you|i) ~1 cancel\w*'
+  - id: BKG-05
+    category: booking
+    strength: strong
+    priority: 75
+    description: The booking was rescheduled, or had to be.
+    patterns:
+      - '(?:they|company|<PRO>|uc|urban company|he|she|keep|keeps|kept|again|forced|always|team|app|automatically|suddenly|it) ~4 (?:reschedul\w*|postpon\w*)'
+      - '(?:reschedul\w*|postpon\w*) ~5 (?:times|again|multiple|twice|thrice|last|repeatedly|every|next)'
+      - '(?:multiple|many|several|twice|thrice|\d+) ~2 (?:reschedul\w*|postpon\w*)'
+      - '(?:had|have|has|need|asked|ask|asking|told|forced) ~2 to reschedule'
+      - '(?:reschedul\w*|postpon\w*) (?:my|the|our|it|service|booking)'
+      - 'reschedule (?:krni|karni|karna|krna|kar)'
+    exclude:
+      - 'reschedul\w* ~4 (?:simple|easy|easily|smooth|hassle)'
+      - '(?:able|option|easy|easily|allow\w*|want\w*|i can|can i) ~3 reschedule'
+  - id: BKG-08
+    category: booking
+    strength: strong
+    priority: 75
+    negatable: false
+    description: Cancelled or rescheduled without notice, reason or consent.
+    patterns:
+      - '(?:cancel\w*|reschedul\w*|postpon\w*) ~3 without ~3 (?:inform\w*|notice|notification|reason|consent|permission|knowledge|intimat\w*|telling|asking|confirm\w*|approval)'
+      - '(?:didnt|not|never) ~2 (?:inform|informed|notify|notified|intimat\w*) ~4 (?:cancel\w*|reschedul\w*|late|delay\w*)'
+    exclude:
+      - '(?:i|we) (?:cancelled|cancel) ~3 without'
+      - 'cancel\w* (?:fee|fees|charge|charges)'
+  - id: BKG-06
+    category: booking
+    strength: strong
+    priority: 75
+    negatable: false
+    description: No slot or professional available.
+    patterns:
+      - '(?:no|not|never|without|zero) ~2 (?:slots?|professionals?|partners?|helpers?|maids?|technicians?|experts?|beauticians?|staff|servicemen|workers?|one) ~3 (?:available|availability|free|assigned|in ~2 area)'
+      - '(?:no|zero|limited|less) (?:slots?|availability|time slots?)'
+      - '(?:always|all|every time) ~3 slots? ~3 (?:filled|full|booked|unavailable|not available)'
+      - '(?:not able|unable|cant|couldnt|cannot) ~2 (?:to )?(?:book|get a slot|find a slot|get a booking)'
+      - '(?:always|mostly|often|usually) unavailable'
+      - 'no services? (?:are |is )?available'
+      - '(?:slots?|professionals?|partners?|helpers?|maids?|technicians?|experts?|beauticians?|staff|workers?) ~4 (?:not|never|isnt|arent|rarely|hardly) ~2 (?:available|free|there|avail|assigned)'
+      - '(?:slots?|timings?) ~3 (?:not|never|arent) ~1 show\w*'
+      - '(?:unavailable|non available) (?:slots?|professionals?)'
+      - '(?:slots?|professionals?|partners?|helpers?|maids?|experts?) ~3 (?:unavailable|unavailability)'
+      - '(?:all|every) ~3 (?:professionals?|slots?|experts?|partners?|helpers?|maids?) ~5 (?:booked|busy|full|occupied|unavailable)'
+      - '(?:fully|already|always) (?:booked|occupied)'
+      - '(?:professionals?|partners?|experts?) ~3 busy'
+      - '(?:unavailability|non availability|lack) of ~2 (?:slots?|professionals?|partners?|helpers?|maids?|staff|experts?)'
+      - '(?:cant|unable|not able|couldnt|never) ~2 (?:get|find|book) ~3 (?:slots?|professionals?|helpers?|maids?|appointment|booking)'
+      - 'never available'
+      - '(?:not|isnt|arent) available ~3 (?:when|whenever|on ~2 (?:day|date|weekend|sunday|saturday)|for ~2 (?:slot|time))'
+      - '(?:insta ?help|instant (?:help|booking|service|workers?)) ~6 (?:not|never|unavailable|isnt|no longer|cant) ~2 (?:available|instant|insta|instantly|working|works|get)'
+      - '(?:earliest|next) available ~3 (?:date|slot|day) ~4 (?:after|later|tomorrow|next|is)'
+      - 'available ~4 (?:\d+|two|2|three|3) days? later'
+      - '(?:not|no) showing ~2 (?:any )?(?:date|dates|slot|slots)'
+      - '(?:slot|slots) availab\w* ~3 (?:should|need|issue|problem|increase\w*)'
+      - '(?:everyday|every day|always) (?:they are |it is |its )?unavailable'
+  - id: BKG-07
+    category: booking
+    strength: strong
+    priority: 65
+    description: The customer was kept waiting for the service.
+    patterns:
+      - '(?:waited|waiting|wait) ~5 (?:hours?|hrs?|days?|long|minutes?|mins?|weeks?|whole day|entire day|half day)'
+      - 'kept ~1 waiting'
+      - '(?:whole|entire|full|half) day ~2 (?:wasted|waiting|waste|wait)'
+      - '(?:wasted|waste|ruined|spoil\w*) ~3 (?:day|days|weekend|sunday|saturday|leave|holiday)'
+    exclude:
+      - 'wait\w* ~8 (?:refund|response|reply|resolution|human|agent|chat|executive|call back|callback|money|product|delivery)'
+      - '(?:refund|response|reply|resolution|human|agent|chat|executive|money|support|customer care) ~6 wait\w*'
+  - id: BKG-90
+    category: booking
+    strength: weak
+    priority: 10
+    description: Called unreliable or badly organised without details.
+    patterns:
+      - 'unreliable'
+      - '<BAD> ~2 (?:booking|scheduling|timing|timings|slot|planning)(?: ~1 (?:management|system|process|experience))?'
+      - 'mismanag\w*'
+  - id: BKG-91
+    category: booking
+    strength: weak
+    priority: 10
+    negatable: false
+    description: Called not reliable without details.
+    patterns:
+      - '(?:not|isnt|arent|cant|never) ~1 (?:reliable|rely|dependable)'
+
+  # ---------------------------------------------------------------- Service Quality & Incomplete Outcomes
+  - id: QLT-01
+    category: quality
+    strength: strong
+    priority: 80
+    description: Property, appliance or person damaged.
+    contradicted_by: [work_fixed]
+    patterns:
+      - 'damag(?:e|ed|es|ing)'
+      - '(?:broke|broken|cracked|scratched|scratches|stained|burnt|burned|burns|ruined|destroyed|spoiled|spoilt|shattered|injured)'
+      - '(?:stains?|marks|mess|scratch) ~4 (?:left|leaving|remained|everywhere)'
+      - '(?:left|leaving|leaves) ~4 (?:stains?|marks|mess|scratches|dirty|dust)'
+      - '(?:skin|hair|face) ~3 (?:burn\w*|rash\w*|allerg\w*|damag\w*|infection)'
+      - '(?:spill\w*|dropped|drop) ~6 (?:on|in|inside|into) ~3 (?:my |the |our )?(?:bedsheet|bed sheet|floor|sofa|carpet|commode|toilet|sink|drain|wall)'
+      - '(?:toilet|commode|drain|sink|wash ?basin) ~4 (?:clogged|blocked|choked)'
+      - '(?:clogged|blocked|choked) ~3 (?:the )?(?:toilet|commode|drain|sink)'
+      - 'burn\w* ~3 (?:my |your |the )?(?:skin|hand|face|scalp)'
+      - '(?:rusted|messed up the wall|messed (?:up )?my (?:hair|wall|room|house))'
+      - '(?:hath|haath) jal'
+    requires:
+      - '(?:<PRO>|they|he|she|their|my|our|the|while|during|after|service|work|cleaning|repair|uc|urban|company)'
+    exclude:
+      - '(?:broke|broken|ruined|spoil\w*) ~3 (?:promise\w*|trust|heart|reputation|image|brand|day|weekend|mood|plan|plans|sunday|saturday|name|experience|time|english|commitment\w*)'
+      - '(?:was|is|had|were|got) ~1 (?:already )?(?:broken|damaged) ~3 (?:so|before|when i|hence)'
+      - '(?:repair|fix|replace|replacing|fixing) ~3 (?:broken|damaged|cracked)'
+      - '(?:damage|breakage) (?:protection|cover|insurance)'
+  - id: QLT-02
+    category: quality
+    strength: strong
+    priority: 75
+    description: Work, cleaning, repair or quality described as bad.
+    contradicted_by: [work_good]
+    patterns:
+      - '<BAD> (?:and <BAD> |service )?<WORK>'
+      - '<WORK> ~4 <BAD>'
+      - '(?:quality|standard|standards) ~3 (?:degrad\w*|deteriorat\w*|gone down|going down|went down|dropp\w*|declin\w*|decreas\w*|reduc\w*|worsen\w*|compromis\w*|low)'
+      - 'low (?:quality|grade|standard)'
+      - '(?:service|services) ~4 (?:degrad\w*|deteriorat\w*|detariat\w*|worsen\w*)'
+      - 'quality ~6 (?:deteriorat\w*|detariat\w*)'
+      - '(?:bad|poor|cheap|low|duplicate|fake|inferior|expired) (?:quality )?(?:products?|materials?|chemicals?|equipment|tools|spare parts?|parts)'
+      - '(?:botched|sloppy|shoddy|careless|negligent|negligence|substandard|half hearted)'
+    exclude:
+      - 'products? (?:support|service)'
+      - '<WORK> ~2 (?:by|of) ~2 (?:customer|support)'
+      - 'bad <WORK> culture'
+  - id: QLT-03
+    category: quality
+    strength: strong
+    priority: 75
+    negatable: false
+    description: Work not done, not done properly or not completed.
+    patterns:
+      - '(?:incomplete|unfinished|half done|half cleaned|half work|half job|partially done|left midway|half hearted)'
+      - '(?:not|didnt|never|wasnt|werent|doesnt|dont|isnt|without|hasnt|havent|couldnt|cant|unable|fail\w*|refus\w*) ~3 (?:clean|cleaned|cleaning|repair|repaired|install|installed|finish|finished|fix|fixed|polish\w*|wash|washed|mop|mopped|dust|dusted|scrub\w*)'
+      - '(?:not|didnt|never|wasnt|werent|isnt|hasnt) ~2 (?:done|completed|complete|performed) ~2 (?:properly|work|job|cleaning|service|well|correctly|fully|right|as promised|as described|as mentioned|as per|installation|repair)'
+      - '(?:work|job|cleaning|installation|repair|servicing) ~2 (?:not|wasnt|isnt|never|hasnt|didnt) ~2 (?:done|completed|complete|finished|proper|properly|satisf\w*|up to|good|clean|happen\w*)'
+      - 'services? ~2 (?:not|wasnt|isnt|never|hasnt|didnt) ~2 (?:done|completed|complete|finished|proper|properly)'
+      - '(?:without|not) ~2 doing ~2 (?:work|job|properly)'
+      - '(?:not|never|didnt|dont|doesnt) ~2 (?:work|clean|do|done|repair|service|serviced|install|cleaned|working) ~2 (?:properly|well|correctly|thoroughly)'
+      - '(?:dirt|dust|stains?|webs|cobwebs|grease|hair) ~4 (?:not|still|remain\w*|left) ~2 (?:removed|cleaned|there|visible|behind)?'
+      - '(?:uncleaned|not clean|still dirty|left dirty)'
+      - '(?:not|didnt|never) ~2 (?:remove|removed|removing) ~3 (?:dirt|dust|stains?|webs|tan|hair|grease)'
+      - '(?:left|leave|leaves|leaving) ~3 (?:work|job|service|cleaning|half|early|before) ~3 (?:incomplete|midway|half|done|completing|completed|time|finished|unfinished|between)'
+      - '(?:left|leave|leaves|leaving|finished|finishes|ended) ~2 \d+ ?(?:minutes?|mins?|mts) ~1 (?:early|before)'
+      - '(?:booked|paid|promised|book) ~4 \d+ ?(?:hours?|hrs?|hr) ~6 (?:only|just|giving|gave|in) ~2 \d+ ?(?:minutes?|mins?|mts)'
+      - 'in the name of ~3 (?:deep )?clean\w*'
+      - 'dust ~3 (?:remains?|same|still)'
+      - '(?:no|not) clean(?:ing|ed)?(?: done)?$'
+      - '(?:slow|very slow|too slow) ~3 (?:at|in|with) ~2 (?:work|working|job)'
+      - '(?:improve|increase) ~2 speed ~2 (?:of )?(?:work|working)'
+      - '(?:got|given|giving|finished|completed) ~4 (?:only )?(?:for )?\d+ ?(?:mins?|minutes|mts) ~6 (?:instead of|expected|x \d)'
+      - '(?:did not|didnt|not) use ~3 (?:the )?(?:product|products|machine|cream) ~2 (?:properly|at all)?'
+      - '(?:measurements?|measurement) ~3 wrong'
+    exclude:
+      - '(?:dont|not|didnt|doesnt|never) ~2 (?:need|have|had|offer|provide|require|book|booked) ~4 (?:clean\w*|fix\w*|repair\w*|wash\w*|dust\w*|install\w*|work)'
+      - '(?:could|couldnt|can|cant) ~1 complete my'
+      - 'incomplete ~1 (?:descriptions?|information|details)'
+      - '(?:not|no|wasnt|isnt|without) ~2 (?:stains?|dust|dirt|spot)(?: or spot)? (?:left|behind)'
+      - '(?:wasnt|not|isnt|no) ~1 single stain(?: or spot)? left'
+      - 'or spot left behind'
+      - '(?:payment|refund|booking|transaction|order|profile|process|otp|registration|request|address|verification) ~3 (?:not|wasnt|isnt) ~2 (?:done|completed|complete|proper)'
+      - '(?:app|bot|chatbot|website|coupon|button|link|number|chat|support|customer care) ~3 (?:not|doesnt|isnt) ~2 (?:work|working|proper|properly|fix|fixed|good)'
+      - '(?:not|didnt|never|unable|havent|hasnt) ~3 (?:fix|fixed) ~2 (?:price|rate|time|slot|appointment|app|issue|issues|bug|bugs|date)'
+      - '(?:unable|not able|cant|couldnt) ~2 (?:to )?(?:install|clean) ~1 app'
+      - 'never ~1 install'
+      - '(?:dont|never|not) install(?: this)?'
+  - id: QLT-04
+    category: quality
+    strength: strong
+    priority: 75
+    negatable: false
+    description: The fault persists, recurs or appears after the service.
+    contradicted_by: [work_fixed]
+    patterns:
+      - '(?:same|again) ~1 (?:issue|problem|fault|noise|leak\w*) ~5 (?:again|persist\w*|still|came|exist\w*|remain\w*|continu\w*|started|occurr\w*|back|after|within)'
+      - '(?:issue|problem|fault|leak\w*|noise) ~3 (?:persist\w*|continu\w*|remain\w*|still|came back|reappear\w*|recur\w*|not (?:fixed|rectified|gone))'
+      - '(?:still|again|now|after|since|yet) ~5 (?:not working|not cooling|doesnt work|isnt working|leak\w*|stopped working|not heating)'
+      - '(?:stopped|stops|stop) (?:working|cooling|functioning|heating)'
+      - '(?:ac|machine|fan|geyser|purifier|fridge|refrigerator|chimney|tap|light|tv|lock|motor|ro|native|product|oven|microwave) ~4 (?:not|isnt|doesnt|stopped) ~1 (?:work\w*|cool\w*|heat\w*|function\w*|start\w*|drain\w*)'
+      - '(?:worse|worst) (?:than|after) ~2 (?:before|service|repair|cleaning)'
+      - '(?:gas|water) ~2 (?:leak\w*) ~4 (?:after|again|still|started)'
+      - '(?:issue|problem|fault) ~4 (?:has |have )?(?:returned|came back|comes back|started again)'
+      - '(?:machine|ac|fridge|refrigerator) ~4 (?:chal hi|nahi chal|nhi chal|ni chal)'
+    exclude:
+      - 'no ~1 (?:water )?leak\w*'
+      - '(?:app|bot|chatbot|website|coupon|button|link|chat|support|customer care|number) ~4 (?:not|doesnt|isnt|stopped) ~2 (?:work\w*|function\w*)'
+      - 'tickets? ~2 (?:still|remain\w*)'
+  - id: QLT-05
+    category: quality
+    strength: strong
+    priority: 70
+    description: Professionals described as unskilled or untrained.
+    patterns:
+      - '(?:unskilled|untrained|inexperienced|incompetent|unqualified|amateur|amateurs|un skilled|non skilled)'
+      - '(?:lack|lacks|lacking|lack of) ~2 (?:skills?|training|knowledge|experience|expertise)'
+    exclude:
+      - '(?:customer (?:care|support|service)|support|agents?) ~4 (?:incompetent|untrained|inexperienced)'
+      - '(?:incompetent|untrained) ~2 (?:customer|support)'
+  - id: QLT-06
+    category: quality
+    strength: strong
+    priority: 70
+    negatable: false
+    description: Professionals not skilled, not trained or not good at the work.
+    patterns:
+      - '(?:not|isnt|arent|wasnt|werent|never|no) ~2 (?:skilled|trained|qualified|experienced|competent|knowledgeable|training|well trained|expert|experts)'
+      - '(?:dont|doesnt|didnt|not|no) ~1 (?:even )?(?:know|knows|knew|have|having|had|idea|proper knowledge|knowledge) ~3 (?:how to|their job|job|work|anything|cleaning|knowledge|experience|skills?|training|basics?|technical)'
+      - '(?:<PRO>|staff|people|person|team) ~4 (?:not|isnt|arent|wasnt|werent) ~2 (?:good|proper|efficient|capable)'
+      - 'not good (?:in|at) ~1 (?:work|job|cleaning)'
+    requires:
+      - '(?:<PRO>|staff|people|person|persons|they|he|she|man|men|boy|boys|girl|employees?|team|who|them|worker)'
+    exclude:
+      - 'never experienced'
+      - '(?:customer (?:care|support|service)|support|chatbot|bot) ~5 (?:trained|knowledge|know|good|training)'
+      - '(?:i|we) (?:dont|didnt) ~1 (?:know|have|had)'
+      - 'dont know (?:why|what|when|if|whether|who|where)'
+  - id: QLT-07
+    category: quality
+    strength: strong
+    priority: 65
+    negatable: false
+    description: Missing equipment, materials or promised steps.
+    patterns:
+      - '(?:without|no|not ~1 bring|didnt bring|dont bring|doesnt carry|dont carry|didnt carry|not carry\w*|not have|didnt have|dont have|doesnt have|missing|lack of) ~3 (?:equipments?|tools?|materials?|machine|chemicals?|cleaning products?|ladder|spare parts?)'
+      - '(?:skip\w*|missed) ~3 (?:steps?|areas?|rooms?|corners?|procedure|process)'
+      - '(?:rush\w*|hurried|hurry) ~4 (?:work|job|service|finish|cleaning|through|complete)'
+      - '(?:work|job|service|cleaning) ~4 (?:in a hurry|hurriedly|rushed)'
+    exclude:
+      - '(?:i|we) (?:dont|didnt) have'
+  - id: QLT-90
+    category: quality
+    strength: weak
+    priority: 5
+    description: Service or experience called bad without saying why.
+    contradicted_by: [work_good]
+    patterns:
+      - '<BAD> (?:and <BAD> |ever |home )?(?:services?|experience|company)'
+      - '(?:services?|experience) ~2 <BAD>'
+  - id: QLT-91
+    category: quality
+    strength: weak
+    priority: 5
+    negatable: false
+    description: Service called not good without saying why.
+    patterns:
+      - '(?:services?|experience) ~1 <NOTGOOD>'
+      - '<NOTGOOD> ~1 (?:services?|experience)'
+      - '(?:not|never|isnt|wasnt) ~1 (?:satisfied|happy|satisfactory|satisfying)'
+      - '(?:dissatisfied|unsatisfied|unhappy) ~2 (?:service|work|with)'
+      - '(?:disappointed|disappointing|disappointment) ~2 (?:service|experience|with ~2 service)'
+
+  # ---------------------------------------------------------------- Pricing & Unexpected Charges
+  - id: PRC-01
+    category: pricing
+    strength: strong
+    priority: 80
+    description: Extra, hidden or unexpected charges.
+    patterns:
+      - '(?:extra|additional|hidden|unnecessary|unexpected|surprise|undisclosed|unwanted|bogus|unfair|unjustified|unreasonable|other|arbitrary) ~1 (?:charg\w*|costs?|money|amount|fees?|payments?|paise|paisa|rs|rupees|bill\w*|inr|bucks|price)'
+      - '(?:charg\w*|ask\w*|demand\w*|took|take|takes|taking|paid|pay|paying|want\w*|collect\w*|billed) ~4 (?:extra|more money|additional|more than|much more)'
+      - '(?:ask\w*|demand\w*) ~2 more ~1 (?:money|amount|payment|cash)'
+      - 'extra ~1 \d+'
+      - '\d+ (?:rs |rupees )?extra'
+      - '(?:paise|paisa|rupaye|charge) ~2 (?:extra|jyada|zyada|jada|alag)'
+      - 'surcharge'
+      - '(?:more and more|too many|so many|extra) (?:taxes|fees)'
+      - '(?:tax|taxes|platform fees?|convenience fees?) ~3 (?:is |are )?(?:too much|too high|extra|added|charged per)'
+      - 'tips? ~3 (?:automatically|auto) ~2 added'
+    exclude:
+      - '(?:extra|additional|more than|other) ~1 (?:time|hours?|hrs?|work|mile|care|minutes?|mins?|effort|days?|services?|help|once|one|two|\d+ (?:days|hours|hrs|minutes|mins|times|years|months|weeks))'
+      - '(?:tak\w*|pay\w*) ~2 (?:more than) ~2 (?:days|hours|hrs|minutes|mins|weeks|months)'
+      - 'other (?:company|apps?|companies|platforms?|services?) ~2 (?:charg\w*|price|costs?)'
+  - id: PRC-02
+    category: pricing
+    strength: strong
+    priority: 80
+    description: Overcharged, overpriced or charged several times.
+    contradicted_by: [price_good]
+    patterns:
+      - '(?:overcharg\w*|over charg\w*|overpric\w*|over pric\w*|exorbitant\w*|inflated)'
+      - '(?:double|triple|twice|thrice|\d+ times|\d+x) ~2 (?:charges?|charged|price|prices|amount|rates?|cost|payment)'
+      - 'charg\w* ~2 (?:double|twice|triple|thrice|heavily|huge|unnecessarily|too much|so much|lot)'
+      - '(?:heavy|huge|insane|crazy|ridiculous|sky high|unreal\w*) ~1 (?:charges?|price|prices|pricing|amount|cost|costs|fees?|rates?|bill)'
+      - '(?:charged|charge|charges|charging|asking|asked|took|billed) ~3 (?:rs\.? ?|rupees ?|₹ ?)?\d{2,5} ~4 (?:for|to) (?:just|only|a simple|a small|a minor|small|minor|simple|mere|one|single)'
+      - '(?:just|only) (?:to|for) ~9 (?:asking|charged|charge|charges|charging|paid|took|billed|rs\.?|₹) ~1 \d{2,5}'
+      - '(?:just|only) (?:to|for) ~6 \d{2,5} ?(?:rs|rupees|charges)'
+      - '(?:too much|so much|very high|too high) for (?:a |the |only |just )?(?:minor|small|simple|single|basic|one)'
+  - id: PRC-03
+    category: pricing
+    strength: strong
+    priority: 75
+    description: Described as expensive, or prices as high or rising.
+    contradicted_by: [price_good]
+    patterns:
+      - '(?:expensive|costly|pricey|pricy|mehng\w*|mahang\w*)'
+      - '<PRICE> ~4 (?:high|higher|highest|hike|hiked|increas\w*|unreasonable|doubled|tripled|too much|skyrocket\w*|rising|raised|jyada|zyada|jada|steep)'
+      - '(?:high|higher|increased|increasing|unreasonable|hike\w*|rising|steep|very much|too much) ~1 (?:in )?<PRICE>'
+      - '(?:day by day|every day|everyday|daily) ~2 increas\w* ~3 (?:<PRICE>|charge)'
+      - '(?:charge|charging|charges|charged) ~1 (?:too|so|very) (?:much|high|more)'
+      - 'price (?:hike|increase|rise)'
+      - '<PRICE> ~6 (?:tripl\w*|doubl\w*|drastic\w*)'
+      - 'surge (?:pric\w*|charg\w*|fees?)'
+      - 'too much (?:charge|money)'
+      - '(?:charge|charges|charging|charged|quote|quotes|quoting|quoted) ~2 (?:sky high|exorbitant\w*|too high|very high|high)'
+      - '<PRICE> ~6 (?:too high|very high|sky high|(?:hit|hits|through) the roof)'
+      - '(?:charge|charges|amount|rates?|price|prices|cost|costs|money|fees?) ~3 (?:is |was |are |were |seems |seem )?(?:to |too |very |so |bit |little )?(?:high|higher|abnormal|too much|more than expected|higher than expected)'
+      - '(?:high|higher|abnormal|hefty|heavy) (?:charge|charges|amount|rates?|fees?)'
+      - '(?:increase|increased|increasing|raise|raised|raises|hike) ~2 (?:the )?(?:prices?|rates?|amount|charges)'
+      - '(?:amount|price|prices|rates?) (?:raise|raised|hike|increase)'
+      - '<PRICE> ~6 triple'
+      - '(?:prices?|rates?|charges|cost|pricing|money|fees?) ~4 (?:should|must|can|could|need to|needs to) ~2 (?:be )?(?:less|lower|reduced|cheaper|cheap|competitive|affordable|reasonable|decreased)'
+      - 'make it (?:less|cheaper|lower)'
+      - '(?:need|want) (?:more )?affordable (?:prices?|rates?|charges)'
+      - '(?:concern|complain\w*|issue|problem) ~2 (?:about|with|regarding) ~2 (?:the )?(?:rates?|prices?|pricing|charges)'
+      - '(?:charge|charges|paisa|paise|rate|reate|amount) ~4 (?:bahut |khup |bhot )?(?:jiyada|jyada|zyada|jast)'
+    exclude:
+      - 'high (?:quality|standard|standards|class|end|speed|level)'
+      - '(?:dont|do not|never|pl dont|please dont|plz dont) (?:increase|raise|hike)'
+      - 'instead of increasing'
+      - '(?:expensive|costly) ~2 (?:item|items|saree|sofa|furniture|products?|gift|things?|machine|appliance\w*|mistake|tv|equipment|phone|ring|jewel\w*|carpet|bed|mattress|marble|curtain)'
+      - '(?:my|our) ~1 (?:expensive|costly)'
+      - '(?:high|higher) ~1 (?:rating|ratings|rated|star)'
+      - '(?:less|not so|not very|not too|not that) (?:expensive|costly)'
+      - '(?:success|cancellation|response|conversion|interest|growth) rates?'
+      - '(?:decrease|reduce|lower|increase) ~2 (?:salary|wages)'
+      - '(?:other|others|local|market) ~3 (?:expensive|costly)'
+  - id: PRC-04
+    category: pricing
+    strength: strong
+    priority: 75
+    description: Cancellation fees, or charged without service.
+    patterns:
+      - 'cancel\w* ~1 (?:fee|fees|charge|charges|penalty)'
+      - '(?:charg\w*|deduct\w*|fine|fined|penalt\w*|fee|fees) ~5 (?:for )?cancel\w*'
+      - 'cancel\w* ~5 (?:charged|charging|deduct\w*|fined|penalt\w*)'
+      - '(?:deducted|deduct|deducting) ~4 (?:money|amount|rs|rupees|\d+|payment|from)'
+      - '(?:amount|money|payment|rs|rupees) ~3 deducted'
+    exclude:
+      - '(?:refund\w*|returned|waived|reversed) ~3 cancel\w* ~1 (?:fee|fees|charge|charges)'
+  - id: PRC-08
+    category: pricing
+    strength: strong
+    priority: 75
+    negatable: false
+    description: Charged although the service was not given.
+    patterns:
+      - '(?:charg\w*|deduct\w*|paid|pay) ~6 (?:without ~3 (?:service|work|doing|providing|reason)|no service|not provided|for nothing|nothing done|not done|havent provided|not received|not delivered)'
+      - '(?:visiting|visit|visitation|inspection|consultation) (?:charges?|fees?) ~8 (?:even though|without|didnt|did not|not received|no service|for nothing|nothing)'
+    exclude:
+      - 'without ~2 (?:any )?(?:issue|issues|problem|hassle)'
+  - id: PRC-91
+    category: pricing
+    strength: weak
+    priority: 10
+    description: A visiting, platform or service fee is mentioned without a complaint about it.
+    patterns:
+      - '(?:visiting|visit|visitation|inspection|convenience|platform|service|consultation) (?:charge|charges|fee|fees)'
+  - id: PRC-05
+    category: pricing
+    strength: strong
+    priority: 70
+    negatable: false
+    description: Price unclear, changed or different from what was shown.
+    patterns:
+      - '(?:price|prices|rate|rates|amount|quote|quotation|bill|rate card|cost|charges|pricing) ~5 (?:different|differs|changed|changes|changing|mismatch|mislead\w*|not (?:mentioned|shown|disclosed|transparent|clear|fixed|same)|unclear)'
+      - '(?:no|not|lack of|zero) ~2 (?:transparen\w+|clarity) ~4 (?:pric\w+|charges|cost|costs|billing|rates?)'
+      - '(?:shows?|showed|showing|shown|mentioned|quoted|displayed) ~4 (?:price|rate|amount|rs|\d+) ~5 (?:but|and) ~4 (?:charg\w*|ask\w*|pay|paid|taken|took)'
+      - '(?:not|isnt|never|no) ~1 (?:worth|value) ~3 (?:money|price|cost|paying|amount|penny)'
+      - 'no value for money'
+      - '(?:not|isnt|arent) ~1 (?:affordable|reasonable|reasonably priced|cheap|budget friendly)'
+      - 'charge kar\w*'
+      - '(?:price|prices|pricing|rate|rates) ~3 (?:up and down|fluctuat\w*|variations?|vary|varies|varying|keeps? (?:on )?chang\w*)'
+      - '(?:price|pricing) variations?'
+      - '(?:not|never|nothing) ~4 mention\w* ~3 (?:about )?(?:the )?(?:charges|taxes|fees|platform)'
+      - '(?:price|prices|pricing|rate|rates|amount) ~3 (?:change|changes) ~2 (?:every|each|depending)'
+      - 'why ~2 (?:is )?(?:the )?difference between'
+  - id: PRC-06
+    category: pricing
+    strength: strong
+    priority: 65
+    description: Forced or unnecessary purchases and upselling.
+    patterns:
+      - '(?:upsell\w*|up sell\w*|cross sell\w*)'
+      - '(?:forc\w*|push\w*|compel\w*|pressur\w*|insist\w*|trick\w*) ~5 (?:buy|purchase|spare|parts?|package|packages|plan|membership|subscription|add ons?|warranty|amc)'
+      - 'unnecessary ~1 (?:parts?|spares?|spare parts?|replacement\w*|repairs?|products?|add ons?)'
+      - '(?:replac\w*|chang\w*) ~4 unnecessar\w*'
+  - id: PRC-07
+    category: pricing
+    strength: strong
+    priority: 60
+    description: Looting or ripping off, together with money or prices.
+    patterns:
+      - '(?:loot\w*|daylight robbery|day light robbery|robbing|rip off|ripoff|ripping off|fleec\w*|lut rahe|lootera|lutera)'
+    requires:
+      - '(?:money|price|prices|charg\w*|cost|rates?|rs|rupees|paise|paisa|amount|gst|fees?|pay|paid|expensive|\d+)'
+  - id: PRC-90
+    category: pricing
+    strength: weak
+    priority: 10
+    description: Looting or waste of money without details.
+    patterns:
+      - '(?:loot\w*|daylight robbery|robbing|rip off|ripoff|ripping off|lootera|lutera)'
+      - '(?:waste|wasted|wasting) ~3 money'
+      - 'money (?:waste|wasted|minded|oriented|sucking|making)'
+
+  # ---------------------------------------------------------------- Professional Conduct & Trust
+  - id: CND-01
+    category: conduct
+    strength: strong
+    priority: 80
+    description: Rude, abusive, threatening or otherwise bad behaviour.
+    contradicted_by: [conduct_good]
+    patterns:
+      - '(?:rude|rudely|rudeness|misbehav\w*|mis behav\w*|arrogant|arrogance|abusive|abused|abusing|shouted|shouting|shouts|yelled|yelling|threaten\w*|threats?|harass\w*|insult\w*|disrespect\w*|aggressive\w*|argued|argues|arguing|ill mannered|manner ?less|badtameez|badtamiz|badtamizi)'
+      - '<BAD> (?:behaviou?rs?|attitude|conduct|manners|language)'
+      - '(?:behaviou?rs?|attitude|conduct) ~3 (?:<BAD>|very bad|inappropriate|unacceptable)'
+    exclude:
+      - '(?:customer (?:care|service|support|executives?)|support|call cent(?:er|re)|chat agents?|helpline) ~6 (?:rude|rudely|rudeness|arrogant|shout\w*|disrespect\w*|misbehav\w*)'
+      - '(?:rude|arrogant|disrespectful|misbehav\w*) ~2 (?:customer (?:care|service|support)|support|chat)'
+      - 'i ~2 (?:argued|shouted|yelled|threaten\w*)'
+  - id: CND-02
+    category: conduct
+    strength: strong
+    priority: 70
+    description: Described as unprofessional.
+    contradicted_by: [conduct_good]
+    patterns:
+      - '(?:unprofessional\w*|un professional\w*|non professional\w*|unethical\w*|immoral|lack of professionalism|lacks professionalism)'
+    exclude:
+      - 'unprofessional\w* ~1 (?:customer (?:care|service|support)|support|app|chat)'
+      - '(?:customer (?:care|service|support)|support) ~4 unprofessional\w*'
+  - id: CND-03
+    category: conduct
+    strength: strong
+    priority: 70
+    negatable: false
+    description: Described as not professional.
+    patterns:
+      - '(?:not|isnt|arent|wasnt|werent|never) ~2 professional(?:ly|ism)?'
+      - '(?:no|zero) ~1 professionalism'
+      - '(?:not|isnt|arent) cooperat\w*'
+    exclude:
+      - '(?:not|never) ~1 available professional'
+      - '(?:not|never|no|isnt|arent|wasnt|werent) ~2 professional ~3 (?:available|came|come|assigned|arriv\w*|show\w*|free|turn\w*|was|is|were|has|to)'
+      - 'not ~2 (?:the|a|any|one|your|getting|get|assign\w*|find|finding|all) professional'
+  - id: CND-04
+    category: conduct
+    strength: strong
+    priority: 75
+    description: Fraud, scam, cheating or theft alleged.
+    patterns:
+      - '(?:fraud|frauds|fraudulent|fraudster|fraudsters|scam|scams|scammed|scammer|scammers|scamming|cheat|cheats|cheated|cheater|cheaters|cheating|dhoka|dhokha|dhokebaaz|chor|thief|thieves|stole|stolen|steal|stealing|theft|robbed|duped|duping|swindl\w*|con artists?)'
+      - '(?:things|items|jewel\w*|money|cash|valuables|belongings|ornaments) ~4 (?:are |were |is |was |went |go )?(?:missing|stolen|disappeared)'
+      - 'fake (?:coupons?|ratings?|reviews?|offers?)'
+      - 'crooked'
+    exclude:
+      - '(?:like|stop|prevent|avoid|against|anti) (?:fraud|scam)s?'
+      - 'steal(?:s)? the deal'
+      - 'such a steal'
+  - id: CND-05
+    category: conduct
+    strength: strong
+    priority: 70
+    negatable: false
+    description: Distrust or a safety concern.
+    patterns:
+      - '(?:dont|cant|never|not|no|couldnt|wont) ~2 (?:trust|trusted|trustworthy|trustable)'
+      - '(?:lost|losing|lose|breach of|broke|broken|break) ~2 trust'
+      - '(?:untrustworthy|unsafe|untrusted)'
+      - '(?:not|isnt|never|no) ~1 (?:safe|safety)'
+      - '(?:safety|security) (?:issue|issues|concern|concerns|risk|problem)'
+      - '(?:inappropriate\w*|molest\w*|drunk|drunken|creepy|stalk\w*|touched me)'
+      - '(?:no|without|lack of) ~2 (?:background|police) (?:check|verification)'
+      - 'video call ~8 (?:uncomfortable|watching|inspect\w*)'
+      - '(?:watching|inspect\w*) ~3 (?:my )?(?:home|house) ~3 video call'
+      - '(?:share|shared|sharing) ~6 (?:otp|phone number|mobile number)'
+  - id: CND-06
+    category: conduct
+    strength: strong
+    priority: 70
+    description: Cash, off-app payment, tips or ratings demanded.
+    patterns:
+      - '(?:ask\w*|demand\w*|insist\w*|forc\w*|want\w*|took|take|takes|collect\w*|request\w*) ~5 (?:cash|offline|outside ~2 app|off ~1 app|personal(?:ly)?|directly|tips?|5 stars?|five stars?|good rating|rating|ratings|positive review)'
+      - '(?:cash|offline|outside ~2 app|privately|personal number|direct booking) ~4 (?:ask\w*|demand\w*|deal)'
+      - 'forced? ~4 (?:rating|review|5 star|rate)'
+      - '(?:forc\w*|ask\w*) ~6 (?:positive reviews?|good reviews?|5 star|five star|positive ratings?)'
+      - 'charged outside (?:the )?app'
+    requires:
+      - '(?:<PRO>|he|she|they|him|her|staff|person|man|worker|boy|girl)'
+    exclude:
+      - '(?:i|we) ~2 (?:took|want\w*|asked|request\w*)'
+      - '(?:refund|cashback) ~5 cash'
+      - '(?:app|bot|chatbot) ~3 (?:ask\w*|forc\w*) ~4 (?:rating|feedback|review)'
+      - 'cash ?back'
+      - 'cash on delivery'
+  - id: CND-07
+    category: conduct
+    strength: strong
+    priority: 65
+    description: Lying, false promises or misleading statements.
+    patterns:
+      - '(?:lied|liar|liars|lies|lying to|dishonest\w*|misled|deceiv\w*|deceptive|deceit\w*|mislead\w*|jhooth|jhoot|jhuth)'
+      - '(?:false|fake|empty|misleading) ~1 (?:promises?|commitments?|claims?|information|assurances?|statements?|advertis\w*|ads|reviews|photos|pictures|certificat\w*|profiles?|professionals?)'
+    exclude:
+      - 'problem lies'
+      - 'lies (?:in|with|on|down|ahead)'
+  - id: CND-08
+    category: conduct
+    strength: strong
+    priority: 60
+    negatable: false
+    description: Professional refused work, used the phone or demanded help instead of working.
+    patterns:
+      - '(?:refus\w*|den(?:y|ied|ies)|decline[sd]?) ~3 (?:to )?(?:work|clean|do|service|repair|complete|wash|serve|help|come|sweep|mop)'
+      - '(?:was|were|is|are|always|keeps?|kept|busy|sitting|talking) ~3 (?:on|with|using) ~2 (?:phone|mobile|call)'
+    requires:
+      - '(?:<PRO>|he|she)'
+    exclude:
+      - '(?:talk\w*|was|were) ~3 on ~1 (?:phone|call) (?:with|to) (?:customer|support|them|executive)'
+      - 'i (?:was|am|were) ~3 (?:on|using) ~2 (?:phone|call|mobile)'
+  - id: CND-90
+    category: conduct
+    strength: weak
+    priority: 10
+    description: Fake or shady company without details.
+    patterns:
+      - '(?:fake|shady|shameless|blacklist\w*|ban) ~1 (?:company|app|service|services|people)'
+  # ---------------------------------------------------------------- Own-brand Device Reliability (proposed 1.2.0)
+  - id: DEV-01
+    category: device
+    strength: strong
+    priority: 75
+    negatable: false
+    description: An own-brand device (water purifier, smart lock, booster) does not work.
+    patterns:
+      - '(?:purifiers?|native|smart ?locks?|health booster|water filters?) ~6 (?:not|stopped|never|doesnt|isnt|wont|cant|unable to) ~2 (?:working|work|works|functioning|connecting|connect|purifying|dispensing|generating|opening|open|syncing)'
+      - '(?:stopped|stops|not) working ~6 (?:purifiers?|native|smart ?locks?|health booster|water filters?)'
+  - id: DEV-02
+    category: device
+    strength: strong
+    priority: 75
+    description: An own-brand device is faulty, leaking, noisy, defective or replaced repeatedly.
+    patterns:
+      - '(?:purifiers?|native m\w*|native ro|smart ?locks?|health booster|water filters?) ~6 (?:leak\w*|noise|noisy|defect\w*|faulty|broken|damaged|replaced|replacement|error|errors|problems?|issues?|<BAD>|low ppm|ppm ~3 low|battery|tasting|taste)'
+      - '(?:<BAD>|faulty|defective|broken|leaking|noisy) ~2 (?:purifiers?|native|smart ?locks?|health booster|water filters?)'
+      - '(?:dont|do not|never) ~1 (?:buy|purchase) ~3 (?:purifiers?|native|smart ?locks?)'
+    exclude:
+      - '(?:purifiers?|ro) (?:service|servicing|installation|repair)'
+  # ---------------------------------------------------------------- Company Policy & Worker Treatment (proposed; not a service pain point)
+  - id: POL-01
+    category: policy
+    strength: strong
+    priority: 70
+    negatable: false
+    description: Objection to the company's alleged discrimination by religion or community, or a boycott over it.
+    patterns:
+      - '(?:discriminat\w*|racis\w*|communal\w*|islamophob\w*|bigot\w*)'
+      - '(?:muslims?|minorit\w*|religio\w*) ~6 (?:ban|bans|banned|banning|boycott\w*|not allow\w*|against|exclud\w*|remov\w*|fired|shame|hate|hatred|biased|bias)'
+      - '(?:ban|bans|banned|banning|boycott\w*|not allow\w*|against|exclud\w*|remov\w*|fired|shame on|hate|biased|bias|insult\w*) ~6 (?:muslims?|minorit\w*|religio\w*|islam)'
+      - '(?:not|dont|doesnt|stop\w*|refus\w*) ~1 (?:hire|hiring|recruit\w*|allow\w*|giving work|giving jobs?|employ\w*) ~4 (?:muslims?|minorit\w*)'
+      - 'sexist'
+      - 'boycott ~2 (?:a |the )?community'
+    exclude:
+      - '(?:not|nothing|never) ~1 against'
+      - '(?:report|complaint|case|fir|complain\w*) against'
+  # ---------------------------------------------------------------- App: payment options and saved payment data (proposed 1.2.0)
+  - id: APP-07
+    category: app
+    strength: strong
+    priority: 70
+    negatable: false
+    description: Payment option missing or forced (pay later, advance payment), card saved without consent, or account can't be deleted.
+    patterns:
+      - 'pay later ~4 (?:not|unavailable|isnt|disabled|removed|no longer)'
+      - '(?:no|not|without|removed|disabled) ~2 pay later'
+      - '(?:forc\w*|ask\w*|asks|must|have to|need to|only) ~3 (?:pay|payment) ~2 (?:in )?advance'
+      - '(?:payment|pay) before ~2 (?:the )?(?:service|providing|work)'
+      - '(?:card|card details) ~4 (?:saved|stored|appear\w*) ~6 (?:without|unchecked|even after|despite|why)'
+      - 'why ~3 card ~2 (?:details )?(?:saved|stored)'
+      - 'payment (?:methods?|options?) ~4 (?:removed|disappeared|missing|not available|gone)'
+      - '(?:not|cant|unable|couldnt|impossible) ~3 (?:to )?(?:delete|deactivate) ~3 account'
+      - '(?:delete|deleting|deletion of) ~2 (?:my |the )?account ~8 (?:not|cant|unable|doesnt|dont|no option|impossible|never|disable\w*)'
+      - '(?:no|not|dont|doesnt|stopped|shut down|shut|removed|disabled) ~4 (?:the )?(?:cash payment|cash on delivery|cash option|cod|pay by cash|take cash)'
+  # ---------------------------------------------------------------- Packages, Memberships & Minimum Orders (proposed)
+  - id: PKG-01
+    category: packages
+    strength: strong
+    priority: 70
+    negatable: false
+    description: A minimum order or bundle is forced (two bathrooms minimum, minimum order value, extra services required to check out).
+    patterns:
+      - '(?:minimum|min) (?:order|booking|cart|service) ?(?:value|amount|charge)?'
+      - '(?:minimum|min|at least|starting from) (?:2|two) (?:bathrooms?|washrooms?|services?)'
+      - '(?:one|1|single) (?:bathroom|washroom) ~8 (?:removed|not allow\w*|not available|cant|will not let|wont let|doesnt allow)'
+      - '(?:option|options) ~5 (?:one|1|single) (?:bathroom|washroom) ~3 (?:removed|not|no)'
+      - '(?:have|need|forced|asking|asks|ask) to (?:add|book) ~3 (?:more|other|extra) (?:services?|items)'
+      - 'add services worth'
+      - '(?:no|not) ~2 (?:single|individual) (?:service|item)s? ~3 (?:option|available|allowed)'
+      - 'separate charges for'
+  - id: PKG-02
+    category: packages
+    strength: strong
+    priority: 70
+    negatable: false
+    description: A prepaid pack, plan or membership expired, could not be used or cancelled, or was not worth it.
+    patterns:
+      - '(?:pack|packs|package|packages|plan|plans|membership|subscription|super saver|uc plus|insta gold|gold pack) ~6 (?:expired|expir\w*|validity|not usable|cant use|unable to use|not able to (?:use|book)|wasted|not showing|not renew\w*|cant cancel)'
+      - '(?:validity|expiry) ~4 (?:of )?(?:the )?(?:pack|package|plan|plans|membership)'
+      - '(?:not|refus\w*|dont|doesnt|cant|unable|not allow\w*) ~4 (?:cancel|refund) ~3 (?:the |my )?(?:plan|pack|package|membership|subscription)'
+      - '(?:membership|uc plus|plus membership) ~6 (?:fake|loot|no use|useless|waste)'
+      - '(?:remaining|pending) (?:visits?|services?|sessions?) ~6 (?:expired|not|cant|unable|lost)'
+  # ---------------------------------------------------------------- Company Policy & Worker Treatment: worker treatment (proposed; not a service pain point)
+  - id: POL-02
+    category: policy
+    strength: strong
+    priority: 65
+    negatable: false
+    description: The company is said to mistreat, underpay or pressure its professionals.
+    patterns:
+      - '(?:dont|doesnt|do not|does not|never) ~2 (?:support|care for|care about|respect|pay) ~2 (?:their|its|the) (?:partners|professionals?|workers|employees|staff)'
+      - '(?:exploit\w*|mistreat\w*|harass\w*|underpa\w*) ~3 (?:their |its |the )?(?:partners|professionals|workers|employees|staff)'
+      - '(?:no|without|zero) (?:care|concern|respect) ~4 (?:for )?(?:their|its|the) (?:staff|partners|professionals|workers|employees|members|helpers)'
+      - 'commission ~6 (?:service providers|partners|professionals|workers)'
+      - '(?:partners?|staff|workers|helpers|maids|insta ?helps?|employees) ~8 (?:poor pay|salary|breaks?|leaves|lunch time|inhumane|exploit\w*|robots?|pressure|brutal|leaving due)'
+      - '(?:partner|partners) ko robot'

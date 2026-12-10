@@ -1,0 +1,55 @@
+project:
+  name: Urban Company AI Discovery Engine
+  current_milestone: 3
+  status: rule_based_classification_complete
+
+paths:
+  raw_customer_feedback: data/raw/customer_feedback
+  raw_company_reports: data/raw/company_reports
+  processed: data/processed
+  evaluation: data/evaluation
+  export: data/export
+  codebook: codebook.yaml
+
+metric:
+  name: 90-day repeat booking rate
+  anchor_completion_day: 0
+  repeat_minimum_days_exclusive: 0
+  repeat_maximum_days_inclusive: 90
+  qualifying_booking_status: completed
+  exclude_anchor_categories:
+    - InstaHelp
+  exclude_repeat_flags:
+    - redo
+    - warranty_claim
+    - refunded
+  non_returner_requires_full_window: true
+  official_assignment_comparison: pending
+
+source_rules:
+  raw_files_are_immutable: true
+  preserve_original_text: true
+  crawler_pages_are_not_individual_complaints: true
+  company_reports_are_separate_from_feedback: true
+  public_reviews_cannot_calculate_actual_repeat_rate: true
+
+# Active classifier (since 2026-12-01): local rules (classification_rules.yaml). No model, no
+# network, no API key. Run it with:  python -m pipeline.run_rule_classification
+# allow_legacy_llm_runs: false refuses every live command of the retired LLM paths (kept locally only).
+classification:
+  method: local_rule_based
+  rules_file: classification_rules.yaml
+  allow_legacy_llm_runs: false
+
+# The agreed full corpus. Anything smaller is reported as a subset, never as complete.
+corpus_scope:
+  date_window: ["2026-08-01", "2026-11-28"]
+  supplement_dirs: [data/processed/supplement_20261128, data/processed/supplement_pages20261122]
+  expected_eligible_records: 8494
+  withheld_ids_file: withheld_evidence_ids.yaml  # never classified; required
+
+privacy:
+  mask_unnecessary_personal_information: true
+  do_not_store_usernames: true
+  do_not_store_private_account_data: true
+  do_not_log_customer_text: true
